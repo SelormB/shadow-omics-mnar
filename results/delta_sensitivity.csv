@@ -1,0 +1,27 @@
+scenario,delta,estimate,ci_low,ci_high,true_effect_binned
+A: assumption holds,-1.00,0.17463,0.13506,0.19944,0.10420
+A: assumption holds,-0.75,0.16400,0.12988,0.19487,0.10420
+A: assumption holds,-0.50,0.14946,0.11673,0.18058,0.10420
+A: assumption holds,-0.25,0.13041,0.09786,0.16157,0.10420
+A: assumption holds,0.00,0.10956,0.07823,0.14014,0.10420
+A: assumption holds,0.25,0.08617,0.05607,0.11765,0.10420
+A: assumption holds,0.50,0.06651,0.03780,0.09945,0.10420
+A: assumption holds,0.75,0.06051,0.02846,0.09301,0.10420
+A: assumption holds,1.00,0.05882,0.02692,0.09309,0.10420
+A: assumption holds,1.25,0.05635,0.03113,0.09306,0.10420
+A: assumption holds,1.50,0.05688,0.03350,0.09832,0.10420
+A: assumption holds,1.75,0.06382,0.03742,0.10178,0.10420
+A: assumption holds,2.00,0.07175,0.04161,0.10781,0.10420
+C: arm-differential violation,-1.00,0.22591,0.16996,0.25985,0.06719
+C: arm-differential violation,-0.75,0.22458,0.17002,0.26255,0.06719
+C: arm-differential violation,-0.50,0.22543,0.17063,0.26221,0.06719
+C: arm-differential violation,-0.25,0.22886,0.16667,0.26136,0.06719
+C: arm-differential violation,0.00,0.21918,0.16201,0.25654,0.06719
+C: arm-differential violation,0.25,0.20248,0.14970,0.24414,0.06719
+C: arm-differential violation,0.50,0.17506,0.13190,0.22385,0.06719
+C: arm-differential violation,0.75,0.14686,0.11238,0.20074,0.06719
+C: arm-differential violation,1.00,0.12630,0.09692,0.18198,0.06719
+C: arm-differential violation,1.25,0.11325,0.08422,0.16944,0.06719
+C: arm-differential violation,1.50,0.10385,0.07484,0.15954,0.06719
+C: arm-differential violation,1.75,0.11096,0.07346,0.16296,0.06719
+C: arm-differential violation,2.00,0.11419,0.07612,0.17484,0.06719

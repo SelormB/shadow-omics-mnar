@@ -1,0 +1,33 @@
+toy | A: shadow assumption holds | CC: bias -0.084 (MCSE 0.001), RMSE 0.085
+toy | A: shadow assumption holds | MIN: bias +0.226 (MCSE 0.004), RMSE 0.232
+toy | A: shadow assumption holds | SHADOW: bias +0.007 (MCSE 0.001), RMSE 0.011
+toy | B: violated, balanced across arms (delta=1.0) | CC: bias -0.080 (MCSE 0.001), RMSE 0.081
+toy | B: violated, balanced across arms (delta=1.0) | MIN: bias +0.209 (MCSE 0.003), RMSE 0.214
+toy | B: violated, balanced across arms (delta=1.0) | SHADOW: bias +0.007 (MCSE 0.001), RMSE 0.012
+toy | C: violated, unbalanced across arms (delta=1.0, imbalance=0.4) | CC: bias -0.191 (MCSE 0.001), RMSE 0.192
+toy | C: violated, unbalanced across arms (delta=1.0, imbalance=0.4) | MIN: bias +0.484 (MCSE 0.005), RMSE 0.488
+toy | C: violated, unbalanced across arms (delta=1.0, imbalance=0.4) | SHADOW: bias +0.108 (MCSE 0.001), RMSE 0.109
+toy2 scenario C, P=500: SHADOW bias +0.127, SHADOW_W bias +0.046
+toy2 scenario C, P=2000: SHADOW bias +0.125, SHADOW_W bias +0.026
+toy2 scenario C, P=6000: SHADOW bias +0.118, SHADOW_W bias +0.011
+PYE: sites 15, cells 135, methods ['CC', 'MIN', 'MINPROB', 'QRILC', 'SHADOW', 'SHADOW_RUN']
+PYE non-human MAE: CC 0.623, MIN 0.676, MINPROB 0.248, QRILC 0.406, SHADOW 0.132, SHADOW_RUN 0.140
+PYE best-method counts (non-human cells): CC 0, MIN 2, MINPROB 7, QRILC 11, SHADOW 49, SHADOW_RUN 21 of 90
+PYE ECOLI: CC bias -0.389 MAE 0.389, MIN bias +0.535 MAE 0.537, MINPROB bias +0.211 MAE 0.236, QRILC bias +0.296 MAE 0.315, SHADOW bias +0.064 MAE 0.119, SHADOW_RUN bias +0.067 MAE 0.148
+PYE YEAST: CC bias +0.856 MAE 0.856, MIN bias -0.815 MAE 0.815, MINPROB bias -0.222 MAE 0.259, QRILC bias -0.487 MAE 0.498, SHADOW bias +0.028 MAE 0.146, SHADOW_RUN bias +0.023 MAE 0.132
+PYE HUMAN: CC bias +0.027 MAE 0.052, MIN bias +0.015 MAE 0.058, MINPROB bias +0.020 MAE 0.054, QRILC bias +0.018 MAE 0.056, SHADOW bias +0.017 MAE 0.048, SHADOW_RUN bias +0.015 MAE 0.047
+PYE missing share (median over cells): A 0.08, B 0.08
+PYE precursors per cell: median 6089, range 361-32257
+PYE non-human coverage, bootstrap: CC 0.00, MIN 0.04, MINPROB 0.10, QRILC 0.11, SHADOW 0.22, SHADOW_RUN 0.38
+PYE non-human coverage, site-calibrated: CC 0.03, MIN 0.29, MINPROB 0.83, QRILC 0.79, SHADOW 0.91, SHADOW_RUN 0.92
+PYE non-human calibrated width (median): CC 0.55, MIN 1.08, MINPROB 0.79, QRILC 1.13, SHADOW 0.58, SHADOW_RUN 0.65
+PYE human coverage, bootstrap: CC 0.58, MIN 0.64, MINPROB 0.56, QRILC 0.58, SHADOW 0.56, SHADOW_RUN 0.69
+GPU speed-up vs 1 core: min 28.0, max 221.5; at B=1000: 99.4-179.5
+GPU max |GPU-CPU| bootstrap 4.8e-13, original 7.1e-15
+GPU vs 64-core CPU node at B=1000: 2.8-4.2x
+M005: tissues ['kidney', 'liver'], interventions ['17a-estradiol', 'acarbose', 'caloric restriction', 'canagliflozin', 'rapamycin'], comparisons 90, missing share median 0.47 (range 0.41-0.56)
+M005 median CI width: CC 0.209, MIN 0.451, SHADOW 0.224, SHADOW_RUN 0.634
+M005 share of CIs excluding 0: CC 0.011, MIN 0.078, SHADOW 0.067, SHADOW_RUN 0.000
+M005 mice per arm (treated+control) examples: kidney/17a-estradiol: 26+52, kidney/acarbose: 27+52, kidney/caloric restriction: 26+52, kidney/canagliflozin: 27+52, kidney/rapamycin: 27+52, liver/17a-estradiol: 27+52, liver/acarbose: 27+52, liver/caloric restriction: 26+52, liver/canagliflozin: 27+52, liver/rapamycin: 27+52
+M005 correlation of estimates: SHADOW~CC 0.23, SHADOW~MIN 0.95, SHADOW~SHADOW_RUN 0.35
+M005 SHADOW between CC and MIN in share of comparisons: 0.90

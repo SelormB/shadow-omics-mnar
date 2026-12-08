@@ -1,0 +1,27 @@
+====================================================================================================
+E_Vanq_ex  PYE1  (E1_Vanq_ex_report.tsv)
+  precursors by species label: {'YEAST': 11930, 'ECOLI': 10050, 'HUMAN': 4740, 'UNKNOWN': 61}
+  examples of UNKNOWN labels: ['ENO2_YEAST_CONTA C8Z9E6;P00924;P00925 ENO2_CONTA Contaminant, Enolase 2 P00925', 'ABB_RABIT_CONTA;KV06_RABIT_CONTA P01687.1;X99999  Contaminant, Ig kappa chain V region BS-5 P01687.1;X99999', 'ALBU_BOVIN_CONTA P02769  Contaminant, Serum albumin precursor (Allergen Bos d 6) (BSA) P02769']
+  quantity=Precursor.Normalised; runs=10 (A=5, B=5); mixture assigned by run names (agree with E.coli/human intensity score)
+  run names: ['A1_E_DIA_Vanq_ex_R1', 'A1_E_DIA_Vanq_ex_R2', 'A1_E_DIA_Vanq_ex_R3', 'A1_E_DIA_Vanq_ex_R4', 'A1_E_DIA_Vanq_ex_R5', 'B1_E_DIA_Vanq_ex_R1', 'B1_E_DIA_Vanq_ex_R2', 'B1_E_DIA_Vanq_ex_R3', 'B1_E_DIA_Vanq_ex_R4', 'B1_E_DIA_Vanq_ex_R5']
+  HUMAN precursors=  4740  missing A=0.07 B=0.06  truth=+0.000  CC=-0.002  MIN=-0.012  SHADOW=-0.009  SHADOW_RUN=-0.010  (6s)
+  YEAST precursors=  6000  missing A=0.46 B=0.07  truth=-1.585  CC=-0.598  MIN=-2.606  SHADOW=-1.715  SHADOW_RUN=-1.743  (18s)
+  ECOLI precursors=  6000  missing A=0.06 B=0.30  truth=+1.000  CC=+0.479  MIN=+1.817  SHADOW=+1.230  SHADOW_RUN=+1.268  (16s)
+====================================================================================================
+E_Vanq_ex  PYE3  (E3_Vanq_ex_report.tsv)
+  precursors by species label: {'YEAST': 5659, 'ECOLI': 5083, 'HUMAN': 4881, 'UNKNOWN': 51, 'MIXED': 2}
+  examples of UNKNOWN labels: ['ENO2_YEAST_CONTA C8Z9E6;P00924;P00925 ENO2_CONTA Contaminant, Enolase 2 P00925', 'ALBU_BOVIN_CONTA P02769  Contaminant, Serum albumin precursor (Allergen Bos d 6) (BSA) P02769', 'ABB_RABIT_CONTA;KV06_RABIT_CONTA P01687.1;X99999  Contaminant, Ig kappa chain V region BS-5 P01687.1;X99999']
+  quantity=Precursor.Normalised; runs=10 (A=5, B=5); mixture assigned by run names (agree with E.coli/human intensity score)
+  run names: ['A3_E_DIA_Vanq_ex_R1', 'A3_E_DIA_Vanq_ex_R2', 'A3_E_DIA_Vanq_ex_R3', 'A3_E_DIA_Vanq_ex_R4', 'A3_E_DIA_Vanq_ex_R5', 'B3_E_DIA_Vanq_ex_R1', 'B3_E_DIA_Vanq_ex_R2', 'B3_E_DIA_Vanq_ex_R3', 'B3_E_DIA_Vanq_ex_R4', 'B3_E_DIA_Vanq_ex_R5']
+  HUMAN precursors=  4881  missing A=0.07 B=0.06  truth=+0.000  CC=-0.018  MIN=-0.057  SHADOW=-0.041  SHADOW_RUN=-0.041  (8s)
+  YEAST precursors=  5659  missing A=0.54 B=0.10  truth=-1.585  CC=-0.541  MIN=-2.713  SHADOW=-1.800  SHADOW_RUN=-1.817  (16s)
+  ECOLI precursors=  5083  missing A=0.09 B=0.37  truth=+1.000  CC=+0.461  MIN=+1.866  SHADOW=+1.245  SHADOW_RUN=+1.257  (16s)
+====================================================================================================
+E_Vanq_ex  PYE9  (E9_Vanq_ex_report.tsv)
+  precursors by species label: {'HUMAN': 4745, 'YEAST': 2113, 'ECOLI': 1958, 'UNKNOWN': 48}
+  examples of UNKNOWN labels: ['ENO2_YEAST_CONTA C8Z9E6;P00924;P00925 ENO2_CONTA Contaminant, Enolase 2 P00925', 'ALBU_BOVIN_CONTA P02769  Contaminant, Serum albumin precursor (Allergen Bos d 6) (BSA) P02769', 'ABB_RABIT_CONTA;KV06_RABIT_CONTA P01687.1;X99999  Contaminant, Ig kappa chain V region BS-5 P01687.1;X99999']
+  quantity=Precursor.Normalised; runs=10 (A=5, B=5); mixture assigned by run names (agree with E.coli/human intensity score)
+  run names: ['A9_E_DIA_Vanq_ex_R1', 'A9_E_DIA_Vanq_ex_R2', 'A9_E_DIA_Vanq_ex_R3', 'A9_E_DIA_Vanq_ex_R4', 'A9_E_DIA_Vanq_ex_R5', 'B9_E_DIA_Vanq_ex_R1', 'B9_E_DIA_Vanq_ex_R2', 'B9_E_DIA_Vanq_ex_R3', 'B9_E_DIA_Vanq_ex_R4', 'B9_E_DIA_Vanq_ex_R5']
+  HUMAN precursors=  4745  missing A=0.06 B=0.07  truth=+0.000  CC=-0.018  MIN=-0.013  SHADOW=-0.013  SHADOW_RUN=-0.011  (8s)
+  YEAST precursors=  2113  missing A=0.60 B=0.12  truth=-1.585  CC=-0.554  MIN=-2.597  SHADOW=-1.737  SHADOW_RUN=-1.763  (16s)
+  ECOLI precursors=  1958  missing A=0.11 B=0.45  truth=+1.000  CC=+0.435  MIN=+2.005  SHADOW=+1.327  SHADOW_RUN=+1.362  (14s)

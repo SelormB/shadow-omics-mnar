@@ -1,0 +1,27 @@
+====================================================================================================
+G_nLC_tTOF  PYE1  (G1_nLC_tTOF_report.tsv)
+  precursors by species label: {'YEAST': 25113, 'ECOLI': 17560, 'HUMAN': 5912, 'UNKNOWN': 80}
+  examples of UNKNOWN labels: ['ENO2_YEAST_CONTA C8Z9E6;P00924;P00925 ENO2_CONTA Contaminant, Enolase 2 P00925', 'ALBU_BOVIN_CONTA P02769  Contaminant, Serum albumin precursor (Allergen Bos d 6) (BSA) P02769', 'ABB_RABIT_CONTA P01695.1;P01696.1;P01685.1;X99999  Contaminant, Monster Antibody Chain X99999']
+  quantity=Precursor.Normalised; runs=12 (A=6, B=6); mixture assigned by run names (agree with E.coli/human intensity score)
+  run names: ['A1_G_DIA_nLC_tTOF_R1', 'A1_G_DIA_nLC_tTOF_R2', 'A1_G_DIA_nLC_tTOF_R3', 'A1_G_DIA_nLC_tTOF_R4', 'A1_G_DIA_nLC_tTOF_R5', 'A1_G_DIA_nLC_tTOF_R6', 'B1_G_DIA_nLC_tTOF_R1', 'B1_G_DIA_nLC_tTOF_R2', 'B1_G_DIA_nLC_tTOF_R3', 'B1_G_DIA_nLC_tTOF_R4', 'B1_G_DIA_nLC_tTOF_R5', 'B1_G_DIA_nLC_tTOF_R6']
+  HUMAN precursors=  5912  missing A=0.09 B=0.11  truth=+0.000  CC=+0.192  MIN=+0.284  SHADOW=+0.228  SHADOW_RUN=+0.204  (8s)
+  YEAST precursors=  6000  missing A=0.22 B=0.06  truth=-1.585  CC=-0.760  MIN=-1.810  SHADOW=-1.189  SHADOW_RUN=-1.158  (24s)
+  ECOLI precursors=  6000  missing A=0.05 B=0.17  truth=+1.000  CC=+0.797  MIN=+1.670  SHADOW=+1.136  SHADOW_RUN=+1.086  (20s)
+====================================================================================================
+G_nLC_tTOF  PYE3  (G3_nLC_tTOF_report.tsv)
+  precursors by species label: {'YEAST': 15234, 'ECOLI': 10940, 'HUMAN': 6089, 'UNKNOWN': 69}
+  examples of UNKNOWN labels: ['ENO2_YEAST_CONTA C8Z9E6;P00924;P00925 ENO2_CONTA Contaminant, Enolase 2 P00925', 'ALBU_BOVIN_CONTA P02769  Contaminant, Serum albumin precursor (Allergen Bos d 6) (BSA) P02769', 'ABB_RABIT_CONTA P01695.1;P01696.1;P01685.1;X99999  Contaminant, Monster Antibody Chain X99999']
+  quantity=Precursor.Normalised; runs=12 (A=6, B=6); mixture assigned by run names (agree with E.coli/human intensity score)
+  run names: ['A3_G_DIA_nLC_tTOF_R1', 'A3_G_DIA_nLC_tTOF_R2', 'A3_G_DIA_nLC_tTOF_R3', 'A3_G_DIA_nLC_tTOF_R4', 'A3_G_DIA_nLC_tTOF_R5', 'A3_G_DIA_nLC_tTOF_R6', 'B3_G_DIA_nLC_tTOF_R1', 'B3_G_DIA_nLC_tTOF_R2', 'B3_G_DIA_nLC_tTOF_R3', 'B3_G_DIA_nLC_tTOF_R4', 'B3_G_DIA_nLC_tTOF_R5', 'B3_G_DIA_nLC_tTOF_R6']
+  HUMAN precursors=  6000  missing A=0.09 B=0.08  truth=+0.000  CC=+0.089  MIN=+0.009  SHADOW=+0.040  SHADOW_RUN=+0.040  (8s)
+  YEAST precursors=  6000  missing A=0.27 B=0.06  truth=-1.585  CC=-0.783  MIN=-2.163  SHADOW=-1.293  SHADOW_RUN=-1.227  (22s)
+  ECOLI precursors=  6000  missing A=0.05 B=0.13  truth=+1.000  CC=+0.750  MIN=+1.333  SHADOW=+0.935  SHADOW_RUN=+0.910  (20s)
+====================================================================================================
+G_nLC_tTOF  PYE9  (G9_nLC_tTOF_report.tsv)
+  precursors by species label: {'YEAST': 6988, 'ECOLI': 6136, 'HUMAN': 6007, 'UNKNOWN': 66}
+  examples of UNKNOWN labels: ['ENO2_YEAST_CONTA C8Z9E6;P00924;P00925 ENO2_CONTA Contaminant, Enolase 2 P00925', 'ABB_RABIT_CONTA P01695.1;P01696.1;P01685.1;X99999  Contaminant, Monster Antibody Chain X99999', 'ALBU_BOVIN_CONTA P02769  Contaminant, Serum albumin precursor (Allergen Bos d 6) (BSA) P02769']
+  quantity=Precursor.Normalised; runs=12 (A=6, B=6); mixture assigned by run names (agree with E.coli/human intensity score)
+  run names: ['A9_G_DIA_nLC_tTOF_R1', 'A9_G_DIA_nLC_tTOF_R2', 'A9_G_DIA_nLC_tTOF_R3', 'A9_G_DIA_nLC_tTOF_R4', 'A9_G_DIA_nLC_tTOF_R5', 'A9_G_DIA_nLC_tTOF_R6', 'B9_G_DIA_nLC_tTOF_R1', 'B9_G_DIA_nLC_tTOF_R2', 'B9_G_DIA_nLC_tTOF_R3', 'B9_G_DIA_nLC_tTOF_R4', 'B9_G_DIA_nLC_tTOF_R5', 'B9_G_DIA_nLC_tTOF_R6']
+  HUMAN precursors=  6000  missing A=0.06 B=0.08  truth=+0.000  CC=+0.100  MIN=+0.257  SHADOW=+0.174  SHADOW_RUN=+0.174  (10s)
+  YEAST precursors=  6000  missing A=0.25 B=0.06  truth=-1.585  CC=-0.901  MIN=-2.180  SHADOW=-1.336  SHADOW_RUN=-1.356  (22s)
+  ECOLI precursors=  6000  missing A=0.04 B=0.17  truth=+1.000  CC=+0.719  MIN=+1.483  SHADOW=+0.999  SHADOW_RUN=+0.998  (19s)

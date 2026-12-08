@@ -1,0 +1,10 @@
+scenario,method,mean,bias,sd,rmse,mcse_bias
+A: shadow assumption holds,CC,0.261304,-0.083901,0.019552,0.084824,0.001383
+A: shadow assumption holds,MIN,0.571476,0.226271,0.059073,0.231858,0.004177
+A: shadow assumption holds,SHADOW,0.351816,0.006611,0.019851,0.010681,0.001404
+B: violated, balanced across arms (delta=1.0),CC,0.271716,-0.079865,0.019386,0.080865,0.001371
+B: violated, balanced across arms (delta=1.0),MIN,0.560968,0.209387,0.049014,0.213565,0.003466
+B: violated, balanced across arms (delta=1.0),SHADOW,0.358618,0.007037,0.018930,0.011602,0.001339
+C: violated, unbalanced across arms (delta=1.0, imbalance=0.4),CC,0.168972,-0.191092,0.018185,0.191558,0.001286
+C: violated, unbalanced across arms (delta=1.0, imbalance=0.4),MIN,0.844193,0.484129,0.065429,0.488190,0.004627
+C: violated, unbalanced across arms (delta=1.0, imbalance=0.4),SHADOW,0.468318,0.108254,0.020359,0.108725,0.001440

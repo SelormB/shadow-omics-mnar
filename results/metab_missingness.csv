@@ -1,0 +1,14 @@
+object,platform,p_features,n_samples,p_over_n,pct_missing,pct_features_any_missing,sample_missing_min_pct,sample_missing_max_pct,mnar_rho_missrate_vs_mean,n_partial_features,metabolites_on_2plus_platforms
+METAB_NORM_DATA_FLAT,metab-t-amines,321,54,5.9,14.42,100,0,88.8,-0.252,321,205
+METAB_NORM_DATA_FLAT,metab-t-acoa,265,50,5.3,1.52,25.3,0,25.3,,67,205
+METAB_NORM_DATA_FLAT,metab-t-nuc,143,50,2.9,0,0,0,0,,0,205
+METAB_NORM_DATA_FLAT,metab-t-oxylipneg,185,50,3.7,2.93,16.8,0,16.8,0.087,31,205
+METAB_NORM_DATA_FLAT,metab-t-ka,15,50,0.3,0.4,20,0,20,,3,205
+METAB_NORM_DATA_FLAT,metab-t-etamidpos,34,50,0.7,10.71,38.2,2.9,20.6,,13,205
+METAB_NORM_DATA_FLAT,metab-t-tca,100,54,1.9,14.76,100,0,89,-0.236,100,205
+METAB_NORM_DATA_FLAT,metab-u-lrppos,4785,50,95.7,3.32,33.6,0,12.1,-0.008,1608,205
+METAB_NORM_DATA_FLAT,metab-u-lrpneg,1530,50,30.6,3.08,34.8,0,16.2,-0.038,533,205
+METAB_NORM_DATA_FLAT,metab-u-hilicpos,4148,50,83,8.45,46.5,5.3,15.8,-0.012,1927,205
+METAB_NORM_DATA_FLAT,metab-u-rppos,1370,50,27.4,2.63,43,0,21.2,-0.008,589,205
+METAB_NORM_DATA_FLAT,metab-u-rpneg,899,50,18,1.03,19.6,0,10.7,-0.035,176,205
+METAB_NORM_DATA_FLAT,metab-u-ionpneg,624,50,12.5,1.46,26.1,0,18.4,-0.023,163,205

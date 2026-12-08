@@ -1,0 +1,9 @@
+scenario,method,mean,bias,sd,rmse,mcse_bias
+A: assumption holds,CC,0.18499,-0.06537,0.00445,0.06548,0.00044
+A: assumption holds,MIN,0.48743,0.23707,0.03134,0.23907,0.00313
+A: assumption holds,SHADOW,0.25456,0.00421,0.00330,0.00477,0.00033
+A: assumption holds,SHADOW_W,0.25592,0.00556,0.00420,0.00664,0.00042
+C: loading violation, unbalanced arms,CC,0.07369,-0.19508,0.05801,0.20345,0.00580
+C: loading violation, unbalanced arms,MIN,0.85976,0.59099,0.16804,0.61405,0.01680
+C: loading violation, unbalanced arms,SHADOW,0.38644,0.11767,0.05101,0.12786,0.00510
+C: loading violation, unbalanced arms,SHADOW_W,0.28022,0.01145,0.00821,0.01344,0.00082

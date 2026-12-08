@@ -1,0 +1,59 @@
+JAX 0.10.2  devices: [CudaDevice(id=0)]
+CPU reference: NumPy, 1 core (64 visible)  |  float64 on both
+
+D_Vanq_ex PYE1 ECOLI: precursors=6000 proteins=1082 runs=12 cells=72000  truth=+1.000
+  original data   SHADOW: pipeline=+1.207825 numpy=+1.207825 jax=+1.207825   SHADOW_RUN: pipeline=+1.227625 numpy=+1.227625 jax=+1.227625   (EM iterations 250, 1305)
+  B=   50  CPU     18.6s (=0.373s/rep x B)   GPU    0.14s (first call incl. compile    1.6s)   speedup x  137.4   max |GPU-CPU| on 20 shared reps = 4.8e-13
+  B=  200  CPU     74.6s (=0.373s/rep x B)   GPU    0.34s (first call incl. compile  127.1s)   speedup x  221.5   max |GPU-CPU| on 20 shared reps = 4.8e-13
+  B= 1000  CPU    373.0s (=0.373s/rep x B)   GPU    2.11s (first call incl. compile  356.0s)   speedup x  177.2   max |GPU-CPU| on 20 shared reps = 4.8e-13
+  B= 5000  CPU   1865.0s (=0.373s/rep x B)   GPU   10.55s (first call incl. compile   10.6s)   speedup x  176.9   max |GPU-CPU| on 20 shared reps = 4.8e-13
+
+D_Vanq_ex PYE1 YEAST: precursors=6000 proteins=1351 runs=12 cells=72000  truth=-1.585
+  original data   SHADOW: pipeline=-1.731419 numpy=-1.731419 jax=-1.731419   SHADOW_RUN: pipeline=-1.775113 numpy=-1.775113 jax=-1.775113   (EM iterations 189, 1339)
+  B=   50  CPU     21.1s (=0.422s/rep x B)   GPU    0.18s (first call incl. compile    1.5s)   speedup x  120.5   max |GPU-CPU| on 20 shared reps = 3.6e-13
+  B=  200  CPU     84.5s (=0.422s/rep x B)   GPU    0.50s (first call incl. compile    1.6s)   speedup x  167.7   max |GPU-CPU| on 20 shared reps = 3.6e-13
+  B= 1000  CPU    422.3s (=0.422s/rep x B)   GPU    2.35s (first call incl. compile    3.6s)   speedup x  179.5   max |GPU-CPU| on 20 shared reps = 3.6e-13
+  B= 5000  CPU   2111.7s (=0.422s/rep x B)   GPU   12.76s (first call incl. compile   12.8s)   speedup x  165.5   max |GPU-CPU| on 20 shared reps = 3.6e-13
+
+H_ulti_ex PYE3 ECOLI: precursors=6000 proteins=1283 runs=12 cells=72000  truth=+1.000
+  original data   SHADOW: pipeline=+1.150268 numpy=+1.150268 jax=+1.150268   SHADOW_RUN: pipeline=+1.177944 numpy=+1.177944 jax=+1.177944   (EM iterations 147, 1088)
+  B=   50  CPU     13.4s (=0.268s/rep x B)   GPU    0.12s (first call incl. compile    1.6s)   speedup x  108.1   max |GPU-CPU| on 20 shared reps = 5.3e-15
+  B=  200  CPU     53.6s (=0.268s/rep x B)   GPU    0.34s (first call incl. compile    1.6s)   speedup x  156.8   max |GPU-CPU| on 20 shared reps = 5.3e-15
+  B= 1000  CPU    268.2s (=0.268s/rep x B)   GPU    1.72s (first call incl. compile    2.9s)   speedup x  156.0   max |GPU-CPU| on 20 shared reps = 5.3e-15
+  B= 5000  CPU   1341.0s (=0.268s/rep x B)   GPU    8.51s (first call incl. compile    8.5s)   speedup x  157.5   max |GPU-CPU| on 20 shared reps = 5.3e-15
+
+H_ulti_ex PYE3 YEAST: precursors=6000 proteins=1624 runs=12 cells=72000  truth=-1.585
+  original data   SHADOW: pipeline=-1.573027 numpy=-1.573027 jax=-1.573027   SHADOW_RUN: pipeline=-1.564634 numpy=-1.564634 jax=-1.564634   (EM iterations 102, 1287)
+  B=   50  CPU     19.2s (=0.384s/rep x B)   GPU    0.22s (first call incl. compile    1.7s)   speedup x   86.5   max |GPU-CPU| on 20 shared reps = 1.1e-14
+  B=  200  CPU     76.9s (=0.384s/rep x B)   GPU    0.48s (first call incl. compile    1.7s)   speedup x  159.0   max |GPU-CPU| on 20 shared reps = 1.1e-14
+  B= 1000  CPU    384.4s (=0.384s/rep x B)   GPU    2.74s (first call incl. compile    4.0s)   speedup x  140.5   max |GPU-CPU| on 20 shared reps = 1.1e-14
+  B= 5000  CPU   1921.8s (=0.384s/rep x B)   GPU   12.22s (first call incl. compile   12.2s)   speedup x  157.3   max |GPU-CPU| on 20 shared reps = 1.1e-14
+
+L_ulti_ex PYE9 ECOLI: precursors=826 proteins=257 runs=6 cells=4956  truth=+1.000
+  original data   SHADOW: pipeline=+1.039606 numpy=+1.039606 jax=+1.039606   SHADOW_RUN: pipeline=+0.897353 numpy=+0.897353 jax=+0.897353   (EM iterations 176, 415)
+  B=   50  CPU      3.2s (=0.063s/rep x B)   GPU    0.11s (first call incl. compile    1.6s)   speedup x   29.9   max |GPU-CPU| on 20 shared reps = 1.1e-14
+  B=  200  CPU     12.6s (=0.063s/rep x B)   GPU    0.13s (first call incl. compile   21.0s)   speedup x   99.8   max |GPU-CPU| on 20 shared reps = 7.1e-15
+  B= 1000  CPU     63.2s (=0.063s/rep x B)   GPU    0.53s (first call incl. compile  358.3s)   speedup x  120.1   max |GPU-CPU| on 20 shared reps = 7.1e-15
+  B= 5000  CPU    316.0s (=0.063s/rep x B)   GPU    3.13s (first call incl. compile    3.1s)   speedup x  100.8   max |GPU-CPU| on 20 shared reps = 7.1e-15
+
+L_ulti_ex PYE9 YEAST: precursors=415 proteins=163 runs=6 cells=2490  truth=-1.585
+  original data   SHADOW: pipeline=-1.451030 numpy=-1.451030 jax=-1.451030   SHADOW_RUN: pipeline=-1.411193 numpy=-1.411193 jax=-1.411193   (EM iterations 126, 682)
+  B=   50  CPU      3.8s (=0.076s/rep x B)   GPU    0.14s (first call incl. compile    1.2s)   speedup x   28.0   max |GPU-CPU| on 20 shared reps = 1.1e-14
+  B=  200  CPU     15.3s (=0.076s/rep x B)   GPU    0.17s (first call incl. compile    1.1s)   speedup x   91.2   max |GPU-CPU| on 20 shared reps = 1.1e-14
+  B= 1000  CPU     76.4s (=0.076s/rep x B)   GPU    0.77s (first call incl. compile    1.7s)   speedup x   99.4   max |GPU-CPU| on 20 shared reps = 7.1e-15
+  B= 5000  CPU    382.0s (=0.076s/rep x B)   GPU    4.26s (first call incl. compile    4.3s)   speedup x   89.7   max |GPU-CPU| on 20 shared reps = 7.1e-15
+
+====================================================================================================
+SUMMARY (speedup = CPU NumPy time for B replicates / GPU batched time, steady state)
+B                            50     200    1000   5000
+site      dilution species                            
+D_Vanq_ex PYE1     ECOLI    137.4  221.5  177.2  176.9
+                   YEAST    120.5  167.7  179.5  165.5
+H_ulti_ex PYE3     ECOLI    108.1  156.8  156.0  157.5
+                   YEAST     86.5  159.0  140.5  157.3
+L_ulti_ex PYE9     ECOLI     29.9   99.8  120.1  100.8
+                   YEAST     28.0   91.2   99.4   89.7
+
+largest |GPU - CPU| difference in any estimate: original data 7.1e-15, bootstrap replicates 4.8e-13
+note: bootstrap grids are fixed at the original sample's grids (CPU pipeline re-derives them)
+figure: results/gpu_benchmark.png

@@ -1,0 +1,64 @@
+====================================================================================================
+FILE DDA_protein_and_peptide_summary_across_all_sites.xlsx  (28.6 MB)
+sheets (3): ['Legend', 'Protein_summary', 'Peptide_summary']
+----------------------------------------------------------------------------------------------------
+SHEET 'Legend': 0 rows x 1 cols (0 numeric)
+  first 12 columns: ['Overview of identified and quantified proteins and peptides in the DDA dataset. MaxQuant version 2.3.1.0 was used for data processing. For details on data processing and filter criteria please refer to the Material and Methods section.']
+  last 6 columns:   ['Overview of identified and quantified proteins and peptides in the DDA dataset. MaxQuant version 2.3.1.0 was used for data processing. For details on data processing and filter criteria please refer to the Material and Methods section.']
+  e.g. 'Overview of identified and quantified proteins and peptides in the DDA dataset. MaxQuant version 2.3.1.0 was used for data processing. For details on data processing and filter criteria please refer to the Material and Methods section.': []
+  looks peptide-level: True
+----------------------------------------------------------------------------------------------------
+SHEET 'Protein_summary': 7,837 rows x 45 cols (0 numeric)
+  first 12 columns: ['Protein IDs', 'Fasta headers', 'Dilution', 'LFQ_Intensity.A_evo_ex', 'Q_Value.A_evo_ex', 'Score.A_evo_ex', 'LFQ_Intensity.A_ulti_ex', 'Q_Value.A_ulti_ex', 'Score.A_ulti_ex', 'LFQ_Intensity.B_ulti_HF', 'Q_Value.B_ulti_HF', 'Score.B_ulti_HF']
+  last 6 columns:   ['LFQ_Intensity.H_ulti_ecl', 'Q_Value.H_ulti_ecl', 'Score.H_ulti_ecl', 'LFQ_Intensity.H_ulti_ex', 'Q_Value.H_ulti_ex', 'Score.H_ulti_ex']
+  e.g. 'Dilution': ['PYE1', 'PYE3', 'PYE9']
+  e.g. 'LFQ_Intensity.A_evo_ex': ['             NA', '             NA', '             NA']
+  e.g. 'Q_Value.A_evo_ex': ['           NA', '           NA', '           NA']
+  e.g. 'Score.A_evo_ex': ['         NA', '         NA', '         NA']
+  e.g. 'LFQ_Intensity.A_ulti_ex': ['            NA', '            NA', '            NA']
+  e.g. 'Q_Value.A_ulti_ex': ['           NA', '           NA', '           NA']
+  looks peptide-level: False
+----------------------------------------------------------------------------------------------------
+SHEET 'Peptide_summary': 152,830 rows x 32 cols (0 numeric)
+  first 12 columns: ['Proteins', 'Sequence', 'Dilution', 'Charges', 'LFQ_Intensity.A_evo_ex', 'Score.A_evo_ex', 'LFQ_Intensity.A_ulti_ex', 'Score.A_ulti_ex', 'LFQ_Intensity.B_ulti_HF', 'Score.B_ulti_HF', 'LFQ_Intensity.B_ulti_HFX', 'Score.B_ulti_HFX']
+  last 6 columns:   ['LFQ_Intensity.G_ulti_ex', 'Score.G_ulti_ex', 'LFQ_Intensity.H_ulti_ecl', 'Score.H_ulti_ecl', 'LFQ_Intensity.H_ulti_ex', 'Score.H_ulti_ex']
+  e.g. 'Charges': ['2', '1', '2']
+  e.g. 'LFQ_Intensity.A_evo_ex': ['             NA', '             NA', '             NA']
+  e.g. 'Score.A_evo_ex': ['     NA', '     NA', '     NA']
+  e.g. 'LFQ_Intensity.A_ulti_ex': ['17429250', '             NA', '5425250']
+  e.g. 'Score.A_ulti_ex': ['91.906', '     NA', '81.784']
+  e.g. 'LFQ_Intensity.B_ulti_HF': ['2006375', '            NA', '            NA']
+  looks peptide-level: True
+====================================================================================================
+FILE DIA_protein_and_peptide_summary_across_all_sites.xlsx  (57.7 MB)
+sheets (3): ['Legend', 'Protein_summary', 'Peptide_summary']
+----------------------------------------------------------------------------------------------------
+SHEET 'Legend': 0 rows x 1 cols (0 numeric)
+  first 12 columns: ['Overview of identified and quantified proteins and peptides in the DIA dataset. DIA-NN version 1.8.1 was used for data processing. Column ("Quant") mark proteins (and their respective peptides) that were considered to generate plots containing LFQ information. ']
+  last 6 columns:   ['Overview of identified and quantified proteins and peptides in the DIA dataset. DIA-NN version 1.8.1 was used for data processing. Column ("Quant") mark proteins (and their respective peptides) that were considered to generate plots containing LFQ information. ']
+  e.g. 'Overview of identified and quantified proteins and peptides in the DIA dataset. DIA-NN version 1.8.1 was used for data processing. Column ("Quant") mark proteins (and their respective peptides) that were considered to generate plots containing LFQ information. ': []
+  looks peptide-level: True
+----------------------------------------------------------------------------------------------------
+SHEET 'Protein_summary': 13,331 rows x 64 cols (0 numeric)
+  first 12 columns: ['Protein.Group', 'Protein.Names', 'Dilution', 'PG_MaxLFQ.A_evo_ex', 'PG_Q_Value.A_evo_ex', 'Lib_Q_Value.A_evo_ex', 'PG_MaxLFQ.A_ulti_ex', 'PG_Q_Value.A_ulti_ex', 'Lib_Q_Value.A_ulti_ex', 'PG_MaxLFQ.B_ulti_HF', 'PG_Q_Value.B_ulti_HF', 'Lib_Q_Value.B_ulti_HF']
+  last 6 columns:   ['PG_Q_Value.L_ulti_ex', 'Lib_Q_Value.L_ulti_ex', 'PG_MaxLFQ.L_ulti_ex_FAIMS', 'PG_Q_Value.L_ulti_ex_FAIMS', 'Lib_Q_Value.L_ulti_ex_FAIMS', 'Quant']
+  e.g. 'PG_MaxLFQ.A_evo_ex': ['            NA', '            NA', '            NA']
+  e.g. 'PG_Q_Value.A_evo_ex': ['   NA', '   NA', '   NA']
+  e.g. 'Lib_Q_Value.A_evo_ex': ['   NA', '   NA', '   NA']
+  e.g. 'PG_MaxLFQ.A_ulti_ex': ['            NA', '            NA', '            NA']
+  e.g. 'PG_Q_Value.A_ulti_ex': ['   NA', '   NA', '   NA']
+  e.g. 'Lib_Q_Value.A_ulti_ex': ['   NA', '   NA', '   NA']
+  looks peptide-level: False
+----------------------------------------------------------------------------------------------------
+SHEET 'Peptide_summary': 200,000 rows x 47 cols (1 numeric)
+  first 12 columns: ['Protein.Group', 'Protein.Names', 'Modified.Sequence', 'Stripped.Sequence', 'Precursor.Charge', 'Dilution', 'Precursor_Normalised.A_evo_ex', 'Global_Q_Value.A_evo_ex', 'Precursor_Normalised.A_ulti_ex', 'Global_Q_Value.A_ulti_ex', 'Precursor_Normalised.B_ulti_HF', 'Global_Q_Value.B_ulti_HF']
+  last 6 columns:   ['Global_Q_Value.L_nE_tTOF', 'Precursor_Normalised.L_ulti_ex', 'Global_Q_Value.L_ulti_ex', 'Precursor_Normalised.L_ulti_ex_FAIMS', 'Global_Q_Value.L_ulti_ex_FAIMS', 'Quant']
+  e.g. 'Precursor_Normalised.A_evo_ex': ['            NA', '            NA', '            NA']
+  e.g. 'Global_Q_Value.A_evo_ex': ['   NA', '   NA', '   NA']
+  e.g. 'Precursor_Normalised.A_ulti_ex': ['            NA', '5007.42', '            NA']
+  e.g. 'Global_Q_Value.A_ulti_ex': ['   NA', '0.014', '   NA']
+  e.g. 'Precursor_Normalised.B_ulti_HF': ['           NA', '           NA', '           NA']
+  e.g. 'Global_Q_Value.B_ulti_HF': ['   NA', '   NA', '   NA']
+  numeric cols: mean % missing = 0.0, range 0.0-0.0
+  numeric col names (first 15): ['Precursor.Charge']
+  looks peptide-level: True

@@ -1,0 +1,27 @@
+====================================================================================================
+K_Mclass_zTOF  PYE1  (K1_Mclass_zTOF_report.tsv)
+  precursors by species label: {'YEAST': 22092, 'ECOLI': 16574, 'HUMAN': 6062, 'UNKNOWN': 67}
+  examples of UNKNOWN labels: ['ENO2_YEAST_CONTA C8Z9E6;P00924;P00925 ENO2_CONTA Contaminant, Enolase 2 P00925', 'ALBU_BOVIN_CONTA P02769  Contaminant, Serum albumin precursor (Allergen Bos d 6) (BSA) P02769', 'TRYP_PIG_CONTA P00761  Contaminant, Trypsin P00761']
+  quantity=Precursor.Normalised; runs=12 (A=6, B=6); mixture assigned by run names (agree with E.coli/human intensity score)
+  run names: ['A1_K_DIA_Mclass_zTOF_R1', 'A1_K_DIA_Mclass_zTOF_R2', 'A1_K_DIA_Mclass_zTOF_R3', 'A1_K_DIA_Mclass_zTOF_R4', 'A1_K_DIA_Mclass_zTOF_R5', 'A1_K_DIA_Mclass_zTOF_R6', 'B1_K_DIA_Mclass_zTOF_R1', 'B1_K_DIA_Mclass_zTOF_R2', 'B1_K_DIA_Mclass_zTOF_R3', 'B1_K_DIA_Mclass_zTOF_R4', 'B1_K_DIA_Mclass_zTOF_R5', 'B1_K_DIA_Mclass_zTOF_R6']
+  HUMAN precursors=  6000  missing A=0.05 B=0.05  truth=+0.000  CC=+0.052  MIN=+0.024  SHADOW=+0.031  SHADOW_RUN=+0.031  (9s)
+  YEAST precursors=  6000  missing A=0.22 B=0.03  truth=-1.585  CC=-0.913  MIN=-2.372  SHADOW=-1.440  SHADOW_RUN=-1.438  (32s)
+  ECOLI precursors=  6000  missing A=0.03 B=0.12  truth=+1.000  CC=+0.737  MIN=+1.468  SHADOW=+0.995  SHADOW_RUN=+0.963  (26s)
+====================================================================================================
+K_Mclass_zTOF  PYE3  (K3_Mclass_zTOF_report.tsv)
+  precursors by species label: {'YEAST': 12451, 'ECOLI': 10338, 'HUMAN': 6374, 'UNKNOWN': 64}
+  examples of UNKNOWN labels: ['ENO2_YEAST_CONTA C8Z9E6;P00924;P00925 ENO2_CONTA Contaminant, Enolase 2 P00925', 'ALBU_BOVIN_CONTA P02769  Contaminant, Serum albumin precursor (Allergen Bos d 6) (BSA) P02769', 'TRYP_PIG_CONTA P00761  Contaminant, Trypsin P00761']
+  quantity=Precursor.Normalised; runs=12 (A=6, B=6); mixture assigned by run names (agree with E.coli/human intensity score)
+  run names: ['A3_K_DIA_Mclass_zTOF_R1', 'A3_K_DIA_Mclass_zTOF_R2', 'A3_K_DIA_Mclass_zTOF_R3', 'A3_K_DIA_Mclass_zTOF_R4', 'A3_K_DIA_Mclass_zTOF_R5', 'A3_K_DIA_Mclass_zTOF_R6', 'B3_K_DIA_Mclass_zTOF_R1', 'B3_K_DIA_Mclass_zTOF_R2', 'B3_K_DIA_Mclass_zTOF_R3', 'B3_K_DIA_Mclass_zTOF_R4', 'B3_K_DIA_Mclass_zTOF_R5', 'B3_K_DIA_Mclass_zTOF_R6']
+  HUMAN precursors=  6000  missing A=0.04 B=0.04  truth=+0.000  CC=+0.054  MIN=+0.015  SHADOW=+0.031  SHADOW_RUN=+0.027  (9s)
+  YEAST precursors=  6000  missing A=0.23 B=0.03  truth=-1.585  CC=-0.930  MIN=-2.579  SHADOW=-1.482  SHADOW_RUN=-1.496  (30s)
+  ECOLI precursors=  6000  missing A=0.03 B=0.14  truth=+1.000  CC=+0.736  MIN=+1.518  SHADOW=+1.039  SHADOW_RUN=+1.036  (26s)
+====================================================================================================
+K_Mclass_zTOF  PYE9  (K9_Mclass_zTOF_report.tsv)
+  precursors by species label: {'HUMAN': 6255, 'YEAST': 5820, 'ECOLI': 5168, 'UNKNOWN': 61}
+  examples of UNKNOWN labels: ['ENO2_YEAST_CONTA C8Z9E6;P00924;P00925 ENO2_CONTA Contaminant, Enolase 2 P00925', 'ALBU_BOVIN_CONTA P02769  Contaminant, Serum albumin precursor (Allergen Bos d 6) (BSA) P02769', 'TRYP_PIG_CONTA P00761  Contaminant, Trypsin P00761']
+  quantity=Precursor.Normalised; runs=12 (A=6, B=6); mixture assigned by run names (agree with E.coli/human intensity score)
+  run names: ['A9_K_DIA_Mclass_zTOF_R1', 'A9_K_DIA_Mclass_zTOF_R2', 'A9_K_DIA_Mclass_zTOF_R3', 'A9_K_DIA_Mclass_zTOF_R4', 'A9_K_DIA_Mclass_zTOF_R5', 'A9_K_DIA_Mclass_zTOF_R6', 'B9_K_DIA_Mclass_zTOF_R1', 'B9_K_DIA_Mclass_zTOF_R2', 'B9_K_DIA_Mclass_zTOF_R3', 'B9_K_DIA_Mclass_zTOF_R4', 'B9_K_DIA_Mclass_zTOF_R5', 'B9_K_DIA_Mclass_zTOF_R6']
+  HUMAN precursors=  6000  missing A=0.03 B=0.03  truth=+0.000  CC=+0.014  MIN=+0.057  SHADOW=+0.035  SHADOW_RUN=+0.038  (10s)
+  YEAST precursors=  5820  missing A=0.23 B=0.03  truth=-1.585  CC=-1.032  MIN=-2.528  SHADOW=-1.526  SHADOW_RUN=-1.478  (30s)
+  ECOLI precursors=  5168  missing A=0.02 B=0.14  truth=+1.000  CC=+0.732  MIN=+1.631  SHADOW=+1.043  SHADOW_RUN=+1.022  (23s)

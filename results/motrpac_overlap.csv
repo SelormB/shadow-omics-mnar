@@ -1,0 +1,8 @@
+tissue,n_phospho,n_prot,n_both,by_sex_group
+CORTEX,60,60,60,male/control=6; male/8w=6; female/control=6; female/8w=6; male/4w=6; female/4w=6; male/1w=6; male/2w=6; female/2w=6; female/1w=6
+HEART,60,60,60,male/control=6; male/8w=6; female/control=6; female/8w=6; male/4w=6; female/4w=6; male/1w=6; male/2w=6; female/2w=6; female/1w=6
+KIDNEY,60,60,60,male/control=6; male/8w=6; female/control=6; female/8w=6; male/4w=6; female/4w=6; male/1w=6; male/2w=6; female/2w=6; female/1w=6
+LIVER,59,59,59,male/control=6; male/8w=6; female/control=6; female/8w=6; male/4w=6; female/4w=6; male/1w=6; male/2w=6; female/2w=6; female/1w=5
+LUNG,60,60,60,male/control=6; male/8w=6; female/control=6; female/8w=6; male/4w=6; female/4w=6; male/1w=6; male/2w=6; female/2w=6; female/1w=6
+SKMGN,57,57,57,male/control=6; male/8w=5; female/control=4; female/8w=6; male/4w=6; female/4w=6; male/1w=6; male/2w=6; female/2w=6; female/1w=6
+WATSC,60,60,60,male/control=6; male/8w=6; female/control=6; female/8w=6; male/4w=6; female/4w=6; male/1w=6; male/2w=6; female/2w=6; female/1w=6

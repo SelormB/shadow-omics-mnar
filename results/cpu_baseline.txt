@@ -1,0 +1,17 @@
+CPU baseline: NumPy EM, 64 worker processes (1 thread each), B=1000
+D_Vanq_ex PYE1 ECOLI: 1000 replicates on 64 cores in 8.3 s (0.529 core-s per replicate)
+D_Vanq_ex PYE1 YEAST: 1000 replicates on 64 cores in 9.8 s (0.628 core-s per replicate)
+H_ulti_ex PYE3 ECOLI: 1000 replicates on 64 cores in 6.5 s (0.419 core-s per replicate)
+H_ulti_ex PYE3 YEAST: 1000 replicates on 64 cores in 9.0 s (0.576 core-s per replicate)
+L_ulti_ex PYE9 ECOLI: 1000 replicates on 64 cores in 1.8 s (0.115 core-s per replicate)
+L_ulti_ex PYE9 YEAST: 1000 replicates on 64 cores in 2.2 s (0.138 core-s per replicate)
+
+==========================================================================================
+GPU vs CPU at B = 1000 (GPU = A100 3g.20gb slice, steady state)
+     site dilution species  cpu_sec_total  cpu_node_sec  gpu_sec  speedup_vs_1_core  speedup_vs_cpu_node
+D_Vanq_ex     PYE1   ECOLI         373.00          8.26     2.11             177.15                 3.92
+D_Vanq_ex     PYE1   YEAST         422.33          9.82     2.35             179.53                 4.17
+H_ulti_ex     PYE3   ECOLI         268.20          6.54     1.72             155.95                 3.80
+H_ulti_ex     PYE3   YEAST         384.36          9.00     2.74             140.50                 3.29
+L_ulti_ex     PYE9   ECOLI          63.20          1.79     0.53             120.09                 3.41
+L_ulti_ex     PYE9   YEAST          76.41          2.15     0.77              99.38                 2.80

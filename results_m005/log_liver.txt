@@ -1,0 +1,55 @@
+liver: 122438 peptides, 5686 proteins, 291 mice; normalized on 5246 peptides seen in every mouse; 66.7% missing
+  set cytosolic ribosome: 97 proteins
+  set translation: 327 proteins
+  set oxidative phosphorylation: 102 proteins
+  set fatty acid beta-oxidation: 54 proteins
+  set glycolytic process: 43 proteins
+  set gluconeogenesis: 34 proteins
+  set cholesterol biosynthetic process: 26 proteins
+  set proteasome complex: 50 proteins
+  set all proteins (global check): 5686 proteins
+acarbose             cytosolic ribosome                 peptides=  1964 mice=27+52 missing=0.44  CC=-0.044  MIN=+0.063  SHADOW=+0.019  SHADOW_RUN=-0.085  (77s)
+acarbose             translation                        peptides=  5938 mice=27+52 missing=0.49  CC=-0.031  MIN=+0.044  SHADOW=+0.017  SHADOW_RUN=+0.068  (96s)
+acarbose             oxidative phosphorylation          peptides=  1920 mice=27+52 missing=0.43  CC=-0.017  MIN=+0.159  SHADOW=+0.060  SHADOW_RUN=+0.080  (72s)
+acarbose             fatty acid beta-oxidation          peptides=  2575 mice=27+52 missing=0.43  CC=-0.032  MIN=+0.066  SHADOW=+0.021  SHADOW_RUN=+0.003  (57s)
+acarbose             glycolytic process                 peptides=  1553 mice=27+52 missing=0.50  CC=-0.106  MIN=-0.070  SHADOW=-0.061  SHADOW_RUN=-0.053  (60s)
+acarbose             gluconeogenesis                    peptides=  1557 mice=27+52 missing=0.44  CC=-0.062  MIN=+0.014  SHADOW=-0.005  SHADOW_RUN=+0.036  (46s)
+acarbose             cholesterol biosynthetic process   peptides=   514 mice=27+52 missing=0.46  CC=-0.026  MIN=+0.185  SHADOW=+0.102  SHADOW_RUN=+0.299  (31s)
+acarbose             proteasome complex                 peptides=  1380 mice=27+52 missing=0.47  CC=-0.057  MIN=+0.018  SHADOW=-0.007  SHADOW_RUN=+0.031  (62s)
+acarbose             all proteins (global check)        peptides=  5000 mice=27+52 missing=0.52  CC=-0.020  MIN=+0.080  SHADOW=+0.024  SHADOW_RUN=+0.040  (115s)
+canagliflozin        cytosolic ribosome                 peptides=  1935 mice=27+52 missing=0.44  CC=+0.079  MIN=-0.130  SHADOW=-0.030  SHADOW_RUN=+0.052  (79s)
+canagliflozin        translation                        peptides=  5915 mice=27+52 missing=0.49  CC=+0.060  MIN=-0.049  SHADOW=+0.003  SHADOW_RUN=+0.132  (97s)
+canagliflozin        oxidative phosphorylation          peptides=  1909 mice=27+52 missing=0.43  CC=+0.083  MIN=-0.029  SHADOW=+0.014  SHADOW_RUN=+0.110  (77s)
+canagliflozin        fatty acid beta-oxidation          peptides=  2532 mice=27+52 missing=0.43  CC=+0.061  MIN=-0.145  SHADOW=-0.064  SHADOW_RUN=-0.069  (58s)
+canagliflozin        glycolytic process                 peptides=  1537 mice=27+52 missing=0.51  CC=-0.024  MIN=-0.319  SHADOW=-0.135  SHADOW_RUN=-0.148  (57s)
+canagliflozin        gluconeogenesis                    peptides=  1539 mice=27+52 missing=0.44  CC=+0.047  MIN=-0.131  SHADOW=-0.065  SHADOW_RUN=-0.149  (47s)
+canagliflozin        cholesterol biosynthetic process   peptides=   508 mice=27+52 missing=0.47  CC=+0.028  MIN=-0.054  SHADOW=-0.028  SHADOW_RUN=-0.005  (32s)
+canagliflozin        proteasome complex                 peptides=  1367 mice=27+52 missing=0.48  CC=+0.044  MIN=-0.129  SHADOW=-0.046  SHADOW_RUN=+0.252  (62s)
+canagliflozin        all proteins (global check)        peptides=  5000 mice=27+52 missing=0.53  CC=+0.060  MIN=-0.050  SHADOW=-0.010  SHADOW_RUN=-0.025  (115s)
+17a-estradiol        cytosolic ribosome                 peptides=  1984 mice=27+52 missing=0.44  CC=-0.046  MIN=+0.289  SHADOW=+0.139  SHADOW_RUN=+0.160  (77s)
+17a-estradiol        translation                        peptides=  6016 mice=27+52 missing=0.49  CC=-0.026  MIN=+0.231  SHADOW=+0.111  SHADOW_RUN=+0.027  (98s)
+17a-estradiol        oxidative phosphorylation          peptides=  1943 mice=27+52 missing=0.43  CC=-0.049  MIN=+0.257  SHADOW=+0.089  SHADOW_RUN=-0.163  (76s)
+17a-estradiol        fatty acid beta-oxidation          peptides=  2608 mice=27+52 missing=0.44  CC=-0.072  MIN=+0.125  SHADOW=+0.032  SHADOW_RUN=+0.253  (55s)
+17a-estradiol        glycolytic process                 peptides=  1563 mice=27+52 missing=0.50  CC=-0.024  MIN=+0.195  SHADOW=+0.095  SHADOW_RUN=+0.081  (59s)
+17a-estradiol        gluconeogenesis                    peptides=  1587 mice=27+52 missing=0.44  CC=-0.047  MIN=+0.207  SHADOW=+0.103  SHADOW_RUN=-0.049  (47s)
+17a-estradiol        cholesterol biosynthetic process   peptides=   514 mice=27+52 missing=0.46  CC=-0.072  MIN=+0.160  SHADOW=+0.067  SHADOW_RUN=+0.184  (31s)
+17a-estradiol        proteasome complex                 peptides=  1402 mice=27+52 missing=0.47  CC=-0.033  MIN=+0.194  SHADOW=+0.076  SHADOW_RUN=+0.199  (61s)
+17a-estradiol        all proteins (global check)        peptides=  5000 mice=27+52 missing=0.52  CC=-0.050  MIN=+0.180  SHADOW=+0.067  SHADOW_RUN=-0.015  (114s)
+rapamycin            cytosolic ribosome                 peptides=  1954 mice=27+52 missing=0.44  CC=+0.007  MIN=+0.058  SHADOW=+0.038  SHADOW_RUN=+0.042  (83s)
+rapamycin            translation                        peptides=  5971 mice=27+52 missing=0.49  CC=+0.015  MIN=+0.073  SHADOW=+0.048  SHADOW_RUN=+0.073  (98s)
+rapamycin            oxidative phosphorylation          peptides=  1926 mice=27+52 missing=0.44  CC=-0.002  MIN=+0.030  SHADOW=+0.010  SHADOW_RUN=-0.162  (77s)
+rapamycin            fatty acid beta-oxidation          peptides=  2590 mice=27+52 missing=0.44  CC=+0.048  MIN=+0.082  SHADOW=+0.053  SHADOW_RUN=-0.058  (54s)
+rapamycin            glycolytic process                 peptides=  1560 mice=27+52 missing=0.50  CC=+0.042  MIN=+0.044  SHADOW=+0.029  SHADOW_RUN=-0.064  (57s)
+rapamycin            gluconeogenesis                    peptides=  1569 mice=27+52 missing=0.45  CC=+0.010  MIN=+0.068  SHADOW=+0.036  SHADOW_RUN=-0.084  (48s)
+rapamycin            cholesterol biosynthetic process   peptides=   524 mice=27+52 missing=0.47  CC=+0.048  MIN=+0.183  SHADOW=+0.120  SHADOW_RUN=+0.113  (31s)
+rapamycin            proteasome complex                 peptides=  1387 mice=27+52 missing=0.48  CC=+0.034  MIN=+0.030  SHADOW=+0.024  SHADOW_RUN=+0.023  (62s)
+rapamycin            all proteins (global check)        peptides=  5000 mice=27+52 missing=0.53  CC=+0.030  MIN=+0.007  SHADOW=+0.010  SHADOW_RUN=+0.025  (115s)
+caloric restriction  cytosolic ribosome                 peptides=  1957 mice=26+52 missing=0.44  CC=-0.007  MIN=+0.088  SHADOW=+0.040  SHADOW_RUN=-0.024  (81s)
+caloric restriction  translation                        peptides=  5978 mice=26+52 missing=0.49  CC=-0.025  MIN=+0.055  SHADOW=+0.021  SHADOW_RUN=+0.059  (96s)
+caloric restriction  oxidative phosphorylation          peptides=  1967 mice=26+52 missing=0.44  CC=+0.075  MIN=+0.486  SHADOW=+0.227  SHADOW_RUN=+0.257  (75s)
+caloric restriction  fatty acid beta-oxidation          peptides=  2582 mice=26+52 missing=0.43  CC=+0.027  MIN=+0.185  SHADOW=+0.089  SHADOW_RUN=+0.132  (60s)
+caloric restriction  glycolytic process                 peptides=  1548 mice=26+52 missing=0.50  CC=-0.054  MIN=+0.018  SHADOW=-0.005  SHADOW_RUN=-0.033  (60s)
+caloric restriction  gluconeogenesis                    peptides=  1578 mice=26+52 missing=0.44  CC=+0.019  MIN=+0.223  SHADOW=+0.125  SHADOW_RUN=+0.218  (50s)
+caloric restriction  cholesterol biosynthetic process   peptides=   513 mice=26+52 missing=0.47  CC=-0.079  MIN=+0.004  SHADOW=-0.014  SHADOW_RUN=+0.165  (31s)
+caloric restriction  proteasome complex                 peptides=  1380 mice=26+52 missing=0.47  CC=-0.070  MIN=-0.028  SHADOW=-0.034  SHADOW_RUN=+0.086  (61s)
+caloric restriction  all proteins (global check)        peptides=  5000 mice=26+52 missing=0.53  CC=-0.008  MIN=+0.061  SHADOW=+0.028  SHADOW_RUN=-0.075  (117s)

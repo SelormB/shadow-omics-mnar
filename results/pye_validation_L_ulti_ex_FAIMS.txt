@@ -1,0 +1,27 @@
+====================================================================================================
+L_ulti_ex_FAIMS  PYE1  (L1_ulti_ex_FAIMS_report.tsv)
+  precursors by species label: {'YEAST': 4894, 'ECOLI': 3731, 'HUMAN': 3067, 'UNKNOWN': 21}
+  examples of UNKNOWN labels: ['ENO2_YEAST_CONTA C8Z9E6;P00924;P00925 ENO2_CONTA Contaminant, Enolase 2 P00925', 'TRYP_PIG_CONTA P00761  Contaminant, Trypsin P00761', 'ALBU_BOVIN_CONTA P02769  Contaminant, Serum albumin precursor (Allergen Bos d 6) (BSA) P02769']
+  quantity=Precursor.Normalised; runs=6 (A=3, B=3); mixture assigned by run names (agree with E.coli/human intensity score)
+  run names: ['A1_L_DIA_ulti_ex_FAIMS_R1', 'A1_L_DIA_ulti_ex_FAIMS_R2', 'A1_L_DIA_ulti_ex_FAIMS_R3', 'B1_L_DIA_ulti_ex_FAIMS_R1', 'B1_L_DIA_ulti_ex_FAIMS_R2', 'B1_L_DIA_ulti_ex_FAIMS_R3']
+  HUMAN precursors=  3067  missing A=0.09 B=0.10  truth=+0.000  CC=+0.066  MIN=+0.127  SHADOW=+0.092  SHADOW_RUN=+0.072  (7s)
+  YEAST precursors=  4894  missing A=0.41 B=0.05  truth=-1.585  CC=-0.558  MIN=-2.509  SHADOW=-1.647  SHADOW_RUN=-1.688  (12s)
+  ECOLI precursors=  3731  missing A=0.05 B=0.24  truth=+1.000  CC=+0.528  MIN=+1.646  SHADOW=+1.116  SHADOW_RUN=+1.123  (9s)
+====================================================================================================
+L_ulti_ex_FAIMS  PYE3  (L3_ulti_ex_FAIMS_report.tsv)
+  precursors by species label: {'HUMAN': 2863, 'YEAST': 1971, 'ECOLI': 1577, 'UNKNOWN': 25}
+  examples of UNKNOWN labels: ['ALBU_BOVIN_CONTA P02769  Contaminant, Serum albumin precursor (Allergen Bos d 6) (BSA) P02769', 'ENO1_YEAST_CONTA C8Z9E6;P00924 ENO1_CONTA Contaminant, Enolase 1 P00924', 'ENO2_YEAST_CONTA C8Z9E6;P00924;P00925 ENO2_CONTA Contaminant, Enolase 2 P00925']
+  quantity=Precursor.Normalised; runs=6 (A=3, B=3); mixture assigned by run names (agree with E.coli/human intensity score)
+  run names: ['A3_L_DIA_ulti_ex_FAIMS_R1', 'A3_L_DIA_ulti_ex_FAIMS_R2', 'A3_L_DIA_ulti_ex_FAIMS_R3', 'B3_L_DIA_ulti_ex_FAIMS_R1', 'B3_L_DIA_ulti_ex_FAIMS_R2', 'B3_L_DIA_ulti_ex_FAIMS_R3']
+  HUMAN precursors=  2863  missing A=0.17 B=0.17  truth=+0.000  CC=-0.006  MIN=+0.019  SHADOW=+0.011  SHADOW_RUN=+0.016  (9s)
+  YEAST precursors=  1971  missing A=0.57 B=0.12  truth=-1.585  CC=-0.555  MIN=-2.662  SHADOW=-1.779  SHADOW_RUN=-1.708  (12s)
+  ECOLI precursors=  1577  missing A=0.12 B=0.37  truth=+1.000  CC=+0.480  MIN=+1.654  SHADOW=+1.167  SHADOW_RUN=+1.105  (11s)
+====================================================================================================
+L_ulti_ex_FAIMS  PYE9  (L9_ulti_ex_FAIMS_report.tsv)
+  precursors by species label: {'HUMAN': 3539, 'YEAST': 1083, 'ECOLI': 874, 'UNKNOWN': 24}
+  examples of UNKNOWN labels: ['ENO1_YEAST_CONTA C8Z9E6;P00924 ENO1_CONTA Contaminant, Enolase 1 P00924', 'HBA_BOVIN_CONTA P01966  Contaminant, Hemoglobin alpha subunit (Hemoglobin alpha chain) (Alpha-globin) P01966', 'ENO2_YEAST_CONTA C8Z9E6;P00924;P00925 ENO2_CONTA Contaminant, Enolase 2 P00925']
+  quantity=Precursor.Normalised; runs=6 (A=3, B=3); mixture assigned by run names (agree with E.coli/human intensity score)
+  run names: ['A9_L_DIA_ulti_ex_FAIMS_R1', 'A9_L_DIA_ulti_ex_FAIMS_R2', 'A9_L_DIA_ulti_ex_FAIMS_R3', 'B9_L_DIA_ulti_ex_FAIMS_R1', 'B9_L_DIA_ulti_ex_FAIMS_R2', 'B9_L_DIA_ulti_ex_FAIMS_R3']
+  HUMAN precursors=  3539  missing A=0.09 B=0.10  truth=+0.000  CC=+0.026  MIN=+0.064  SHADOW=+0.050  SHADOW_RUN=-0.007  (7s)
+  YEAST precursors=  1083  missing A=0.52 B=0.08  truth=-1.585  CC=-0.568  MIN=-2.557  SHADOW=-1.750  SHADOW_RUN=-1.756  (9s)
+  ECOLI precursors=   874  missing A=0.07 B=0.32  truth=+1.000  CC=+0.356  MIN=+1.495  SHADOW=+1.047  SHADOW_RUN=+0.913  (6s)

@@ -1,0 +1,27 @@
+====================================================================================================
+H_ulti_ex  PYE1  (H1_ulti_ex_report.tsv)
+  precursors by species label: {'YEAST': 30733, 'ECOLI': 21356, 'HUMAN': 7577, 'UNKNOWN': 98, 'MIXED': 1}
+  examples of UNKNOWN labels: ['ENO2_YEAST_CONTA C8Z9E6;P00924;P00925 ENO2_CONTA Contaminant, Enolase 2 P00925', 'ALBU_BOVIN_CONTA P02769  Contaminant, Serum albumin precursor (Allergen Bos d 6) (BSA) P02769', 'TRYP_PIG_CONTA P00761  Contaminant, Trypsin P00761']
+  quantity=Precursor.Normalised; runs=12 (A=6, B=6); mixture assigned by run names (agree with E.coli/human intensity score)
+  run names: ['A1_H_DIA_ulti_ex_R1', 'A1_H_DIA_ulti_ex_R2', 'A1_H_DIA_ulti_ex_R3', 'A1_H_DIA_ulti_ex_R4', 'A1_H_DIA_ulti_ex_R5', 'A1_H_DIA_ulti_ex_R6', 'B1_H_DIA_ulti_ex_R1', 'B1_H_DIA_ulti_ex_R2', 'B1_H_DIA_ulti_ex_R3', 'B1_H_DIA_ulti_ex_R4', 'B1_H_DIA_ulti_ex_R5', 'B1_H_DIA_ulti_ex_R6']
+  HUMAN precursors=  6000  missing A=0.05 B=0.05  truth=+0.000  CC=+0.067  MIN=+0.091  SHADOW=+0.075  SHADOW_RUN=+0.075  (9s)
+  YEAST precursors=  6000  missing A=0.26 B=0.02  truth=-1.585  CC=-0.806  MIN=-2.270  SHADOW=-1.551  SHADOW_RUN=-1.548  (27s)
+  ECOLI precursors=  6000  missing A=0.02 B=0.17  truth=+1.000  CC=+0.689  MIN=+1.630  SHADOW=+1.159  SHADOW_RUN=+1.141  (23s)
+====================================================================================================
+H_ulti_ex  PYE3  (H3_ulti_ex_report.tsv)
+  precursors by species label: {'YEAST': 17342, 'ECOLI': 13291, 'HUMAN': 7668, 'UNKNOWN': 89}
+  examples of UNKNOWN labels: ['ENO2_YEAST_CONTA C8Z9E6;P00924;P00925 ENO2_CONTA Contaminant, Enolase 2 P00925', 'ALBU_BOVIN_CONTA P02769  Contaminant, Serum albumin precursor (Allergen Bos d 6) (BSA) P02769', 'TRYP_PIG_CONTA P00761  Contaminant, Trypsin P00761']
+  quantity=Precursor.Normalised; runs=12 (A=6, B=6); mixture assigned by run names (agree with E.coli/human intensity score)
+  run names: ['A3_H_DIA_ulti_ex_R1', 'A3_H_DIA_ulti_ex_R2', 'A3_H_DIA_ulti_ex_R3', 'A3_H_DIA_ulti_ex_R4', 'A3_H_DIA_ulti_ex_R5', 'A3_H_DIA_ulti_ex_R6', 'B3_H_DIA_ulti_ex_R1', 'B3_H_DIA_ulti_ex_R2', 'B3_H_DIA_ulti_ex_R3', 'B3_H_DIA_ulti_ex_R4', 'B3_H_DIA_ulti_ex_R5', 'B3_H_DIA_ulti_ex_R6']
+  HUMAN precursors=  6000  missing A=0.04 B=0.03  truth=+0.000  CC=+0.079  MIN=+0.035  SHADOW=+0.049  SHADOW_RUN=+0.049  (11s)
+  YEAST precursors=  6000  missing A=0.31 B=0.03  truth=-1.585  CC=-0.718  MIN=-2.268  SHADOW=-1.571  SHADOW_RUN=-1.573  (28s)
+  ECOLI precursors=  6000  missing A=0.02 B=0.17  truth=+1.000  CC=+0.699  MIN=+1.540  SHADOW=+1.147  SHADOW_RUN=+1.133  (22s)
+====================================================================================================
+H_ulti_ex  PYE9  (H9_ulti_ex_report.tsv)
+  precursors by species label: {'YEAST': 8798, 'HUMAN': 7704, 'ECOLI': 7226, 'UNKNOWN': 81}
+  examples of UNKNOWN labels: ['ENO2_YEAST_CONTA C8Z9E6;P00924;P00925 ENO2_CONTA Contaminant, Enolase 2 P00925', 'ALBU_BOVIN_CONTA P02769  Contaminant, Serum albumin precursor (Allergen Bos d 6) (BSA) P02769', 'TRYP_PIG_CONTA P00761  Contaminant, Trypsin P00761']
+  quantity=Precursor.Normalised; runs=12 (A=6, B=6); mixture assigned by run names (agree with E.coli/human intensity score)
+  run names: ['A9_H_DIA_ulti_ex_R1', 'A9_H_DIA_ulti_ex_R2', 'A9_H_DIA_ulti_ex_R3', 'A9_H_DIA_ulti_ex_R4', 'A9_H_DIA_ulti_ex_R5', 'A9_H_DIA_ulti_ex_R6', 'B9_H_DIA_ulti_ex_R1', 'B9_H_DIA_ulti_ex_R2', 'B9_H_DIA_ulti_ex_R3', 'B9_H_DIA_ulti_ex_R4', 'B9_H_DIA_ulti_ex_R5', 'B9_H_DIA_ulti_ex_R6']
+  HUMAN precursors=  6000  missing A=0.04 B=0.03  truth=+0.000  CC=+0.015  MIN=-0.021  SHADOW=-0.009  SHADOW_RUN=-0.007  (11s)
+  YEAST precursors=  6000  missing A=0.36 B=0.04  truth=-1.585  CC=-0.679  MIN=-2.447  SHADOW=-1.605  SHADOW_RUN=-1.621  (28s)
+  ECOLI precursors=  6000  missing A=0.04 B=0.20  truth=+1.000  CC=+0.615  MIN=+1.554  SHADOW=+1.094  SHADOW_RUN=+1.111  (22s)

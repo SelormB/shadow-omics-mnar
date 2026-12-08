@@ -1,0 +1,43 @@
+tissue,plex,n,n_cells,composition,one_of_each
+CORTEX,1,10,10,f/1w f/2w f/4w f/8w f/control m/1w m/2w m/4w m/8w m/control,TRUE
+CORTEX,2,10,10,f/1w f/2w f/4w f/8w f/control m/1w m/2w m/4w m/8w m/control,TRUE
+CORTEX,3,10,10,f/1w f/2w f/4w f/8w f/control m/1w m/2w m/4w m/8w m/control,TRUE
+CORTEX,4,10,10,f/1w f/2w f/4w f/8w f/control m/1w m/2w m/4w m/8w m/control,TRUE
+CORTEX,5,10,10,f/1w f/2w f/4w f/8w f/control m/1w m/2w m/4w m/8w m/control,TRUE
+CORTEX,6,10,10,f/1w f/2w f/4w f/8w f/control m/1w m/2w m/4w m/8w m/control,TRUE
+HEART,1,10,10,f/1w f/2w f/4w f/8w f/control m/1w m/2w m/4w m/8w m/control,TRUE
+HEART,2,10,10,f/1w f/2w f/4w f/8w f/control m/1w m/2w m/4w m/8w m/control,TRUE
+HEART,3,10,10,f/1w f/2w f/4w f/8w f/control m/1w m/2w m/4w m/8w m/control,TRUE
+HEART,4,10,10,f/1w f/2w f/4w f/8w f/control m/1w m/2w m/4w m/8w m/control,TRUE
+HEART,5,10,10,f/1w f/2w f/4w f/8w f/control m/1w m/2w m/4w m/8w m/control,TRUE
+HEART,6,10,10,f/1w f/2w f/4w f/8w f/control m/1w m/2w m/4w m/8w m/control,TRUE
+KIDNEY,1,10,10,f/1w f/2w f/4w f/8w f/control m/1w m/2w m/4w m/8w m/control,TRUE
+KIDNEY,2,10,10,f/1w f/2w f/4w f/8w f/control m/1w m/2w m/4w m/8w m/control,TRUE
+KIDNEY,3,10,10,f/1w f/2w f/4w f/8w f/control m/1w m/2w m/4w m/8w m/control,TRUE
+KIDNEY,4,10,10,f/1w f/2w f/4w f/8w f/control m/1w m/2w m/4w m/8w m/control,TRUE
+KIDNEY,5,10,10,f/1w f/2w f/4w f/8w f/control m/1w m/2w m/4w m/8w m/control,TRUE
+KIDNEY,6,10,10,f/1w f/2w f/4w f/8w f/control m/1w m/2w m/4w m/8w m/control,TRUE
+LIVER,1,9,9,f/2w f/4w f/8w f/control m/1w m/2w m/4w m/8w m/control,TRUE
+LIVER,2,10,10,f/1w f/2w f/4w f/8w f/control m/1w m/2w m/4w m/8w m/control,TRUE
+LIVER,3,10,10,f/1w f/2w f/4w f/8w f/control m/1w m/2w m/4w m/8w m/control,TRUE
+LIVER,4,10,10,f/1w f/2w f/4w f/8w f/control m/1w m/2w m/4w m/8w m/control,TRUE
+LIVER,5,10,10,f/1w f/2w f/4w f/8w f/control m/1w m/2w m/4w m/8w m/control,TRUE
+LIVER,6,10,10,f/1w f/2w f/4w f/8w f/control m/1w m/2w m/4w m/8w m/control,TRUE
+LUNG,1,10,10,f/1w f/2w f/4w f/8w f/control m/1w m/2w m/4w m/8w m/control,TRUE
+LUNG,2,10,10,f/1w f/2w f/4w f/8w f/control m/1w m/2w m/4w m/8w m/control,TRUE
+LUNG,3,10,10,f/1w f/2w f/4w f/8w f/control m/1w m/2w m/4w m/8w m/control,TRUE
+LUNG,4,10,10,f/1w f/2w f/4w f/8w f/control m/1w m/2w m/4w m/8w m/control,TRUE
+LUNG,5,10,10,f/1w f/2w f/4w f/8w f/control m/1w m/2w m/4w m/8w m/control,TRUE
+LUNG,6,10,10,f/1w f/2w f/4w f/8w f/control m/1w m/2w m/4w m/8w m/control,TRUE
+SKMGN,1,10,10,f/1w f/2w f/4w f/8w f/control m/1w m/2w m/4w m/8w m/control,TRUE
+SKMGN,2,9,9,f/1w f/2w f/4w f/8w f/control m/1w m/2w m/4w m/control,TRUE
+SKMGN,3,10,10,f/1w f/2w f/4w f/8w f/control m/1w m/2w m/4w m/8w m/control,TRUE
+SKMGN,4,9,9,f/1w f/2w f/4w f/8w m/1w m/2w m/4w m/8w m/control,TRUE
+SKMGN,5,10,10,f/1w f/2w f/4w f/8w f/control m/1w m/2w m/4w m/8w m/control,TRUE
+SKMGN,6,9,9,f/1w f/2w f/4w f/8w m/1w m/2w m/4w m/8w m/control,TRUE
+WATSC,1,10,10,f/1w f/2w f/4w f/8w f/control m/1w m/2w m/4w m/8w m/control,TRUE
+WATSC,2,10,10,f/1w f/2w f/4w f/8w f/control m/1w m/2w m/4w m/8w m/control,TRUE
+WATSC,3,10,10,f/1w f/2w f/4w f/8w f/control m/1w m/2w m/4w m/8w m/control,TRUE
+WATSC,4,10,10,f/1w f/2w f/4w f/8w f/control m/1w m/2w m/4w m/8w m/control,TRUE
+WATSC,5,10,10,f/1w f/2w f/4w f/8w f/control m/1w m/2w m/4w m/8w m/control,TRUE
+WATSC,6,10,10,f/1w f/2w f/4w f/8w f/control m/1w m/2w m/4w m/8w m/control,TRUE

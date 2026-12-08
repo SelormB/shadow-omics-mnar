@@ -1,0 +1,19 @@
+backend=numpy (32 CPU cores)  |  B=1000  cap=none
+====================================================================================================
+G_nLC_tTOF  PYE1  (G1_nLC_tTOF_report.tsv)
+  precursors by species: {'YEAST': 25113, 'ECOLI': 17560, 'HUMAN': 5912, 'UNKNOWN': 80}; runs=12 (A=6, B=6); run names (agree with E.coli/human intensity score)
+  HUMAN precursors=  5912  missing A=0.09 B=0.11  truth=+0.000  CC=+0.192  MIN=+0.284  SHADOW=+0.228  SHADOW_RUN=+0.204  (B=1000, 2s)
+  YEAST precursors= 25113  missing A=0.22 B=0.06  truth=-1.585  CC=-0.770  MIN=-1.947  SHADOW=-1.195  SHADOW_RUN=-1.181  (B=1000, 11s)
+  ECOLI precursors= 17560  missing A=0.05 B=0.17  truth=+1.000  CC=+0.809  MIN=+1.711  SHADOW=+1.136  SHADOW_RUN=+1.142  (B=1000, 11s)
+====================================================================================================
+G_nLC_tTOF  PYE3  (G3_nLC_tTOF_report.tsv)
+  precursors by species: {'YEAST': 15234, 'ECOLI': 10940, 'HUMAN': 6089, 'UNKNOWN': 69}; runs=12 (A=6, B=6); run names (agree with E.coli/human intensity score)
+  HUMAN precursors=  6089  missing A=0.09 B=0.08  truth=+0.000  CC=+0.089  MIN=+0.007  SHADOW=+0.038  SHADOW_RUN=+0.038  (B=1000, 2s)
+  YEAST precursors= 15234  missing A=0.27 B=0.06  truth=-1.585  CC=-0.773  MIN=-2.219  SHADOW=-1.290  SHADOW_RUN=-1.293  (B=1000, 10s)
+  ECOLI precursors= 10940  missing A=0.05 B=0.13  truth=+1.000  CC=+0.752  MIN=+1.328  SHADOW=+0.932  SHADOW_RUN=+0.895  (B=1000, 9s)
+====================================================================================================
+G_nLC_tTOF  PYE9  (G9_nLC_tTOF_report.tsv)
+  precursors by species: {'YEAST': 6988, 'ECOLI': 6136, 'HUMAN': 6007, 'UNKNOWN': 66}; runs=12 (A=6, B=6); run names (agree with E.coli/human intensity score)
+  HUMAN precursors=  6007  missing A=0.06 B=0.08  truth=+0.000  CC=+0.100  MIN=+0.257  SHADOW=+0.174  SHADOW_RUN=+0.174  (B=1000, 3s)
+  YEAST precursors=  6988  missing A=0.25 B=0.06  truth=-1.585  CC=-0.900  MIN=-2.177  SHADOW=-1.331  SHADOW_RUN=-1.339  (B=1000, 9s)
+  ECOLI precursors=  6136  missing A=0.04 B=0.17  truth=+1.000  CC=+0.719  MIN=+1.486  SHADOW=+1.000  SHADOW_RUN=+1.014  (B=1000, 8s)

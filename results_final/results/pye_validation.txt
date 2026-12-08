@@ -1,0 +1,78 @@
+combined 15 per-site files
+
+====================================================================================================
+SUMMARY over 15 sites (flagged rows excluded: 0 site-dilution-species combinations)
+
+Mean absolute error vs known log2 fold change (lower is better):
+method               CC    MIN  SHADOW  SHADOW_RUN
+species dilution                                  
+ECOLI   PYE1      0.377  0.544   0.126       0.161
+        PYE3      0.382  0.520   0.125       0.149
+        PYE9      0.409  0.546   0.106       0.134
+HUMAN   PYE1      0.085  0.091   0.081       0.079
+        PYE3      0.046  0.027   0.029       0.031
+        PYE9      0.026  0.055   0.034       0.030
+YEAST   PYE1      0.841  0.805   0.152       0.126
+        PYE3      0.868  0.854   0.147       0.123
+        PYE9      0.860  0.786   0.138       0.149
+
+Mean signed error (bias):
+method               CC    MIN  SHADOW  SHADOW_RUN
+species dilution                                  
+ECOLI   PYE1     -0.377  0.539   0.066       0.080
+        PYE3     -0.382  0.520   0.069       0.070
+        PYE9     -0.409  0.546   0.055       0.049
+HUMAN   PYE1      0.039  0.039   0.036       0.031
+        PYE3      0.032 -0.002   0.010       0.010
+        PYE9      0.009  0.006   0.005       0.003
+YEAST   PYE1      0.841 -0.805   0.040       0.031
+        PYE3      0.868 -0.854   0.011       0.016
+        PYE9      0.860 -0.786   0.032       0.020
+
+95% bootstrap CI covers the truth (proportion of site x dilution cells):
+method              CC   MIN  SHADOW  SHADOW_RUN
+species dilution                                
+ECOLI   PYE1      0.00  0.07    0.07        0.20
+        PYE3      0.00  0.07    0.20        0.27
+        PYE9      0.00  0.07    0.40        0.47
+HUMAN   PYE1      0.20  0.53    0.33        0.47
+        PYE3      0.53  0.73    0.67        0.80
+        PYE9      1.00  0.67    0.67        0.80
+YEAST   PYE1      0.00  0.00    0.20        0.40
+        PYE3      0.00  0.00    0.33        0.47
+        PYE9      0.00  0.07    0.13        0.47
+
+Site-calibrated 95% CI covers the truth (bootstrap SE combined with between-site
+variance estimated from the OTHER sites' estimates only -- truth is never used):
+method              CC   MIN  SHADOW  SHADOW_RUN
+species dilution                                
+ECOLI   PYE1      0.20  0.20    0.93        0.93
+        PYE3      0.00  0.33    0.87        0.93
+        PYE9      0.00  0.67    0.87        0.87
+HUMAN   PYE1      0.93  0.93    0.87        0.87
+        PYE3      0.87  0.73    0.87        0.80
+        PYE9      1.00  0.93    0.93        0.93
+YEAST   PYE1      0.00  0.13    0.87        0.93
+        PYE3      0.00  0.13    0.93        0.87
+        PYE9      0.00  0.27    1.00        1.00
+
+Median width of the site-calibrated CI (log2):
+method              CC   MIN  SHADOW  SHADOW_RUN
+species dilution                                
+ECOLI   PYE1      0.51  0.85    0.54        0.67
+        PYE3      0.45  1.01    0.55        0.63
+        PYE9      0.45  1.11    0.54        0.65
+HUMAN   PYE1      0.38  0.46    0.39        0.39
+        PYE3      0.16  0.13    0.13        0.11
+        PYE9      0.11  0.32    0.21        0.20
+YEAST   PYE1      0.69  1.08    0.82        0.65
+        PYE3      0.63  1.11    0.78        0.61
+        PYE9      0.75  1.28    0.62        0.66
+
+Sites x dilutions where each method had the smallest error (non-human):
+method
+SHADOW        56
+SHADOW_RUN    26
+MIN            8
+
+figure: results/pye_validation.png

@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Sibling Peptides as Shadow Variables: Nonparametric Missing-Not-at-Random Inference for Label-Free Proteomics, with a GPU-Accelerated EM Validated on a 15-Site Spike-In Benchmark"
+authors:
+  - family-names: Buaka
+    given-names: Selorm
+    affiliation: "Applied Statistics and Research Methods, University of Northern Colorado"
+    orcid: "https://orcid.org/0009-0005-3991-4859"
+date-released: 2026-12-08
+url: "https://github.com/SelormB/shadow-omics-mnar"
+repository-code: "https://github.com/SelormB/shadow-omics-mnar"
+keywords:
+  - missing not at random
+  - shadow variable
+  - nonparametric maximum likelihood
+  - EM algorithm
+  - proteomics
+  - GPU

@@ -1,0 +1,197 @@
+\documentclass[12pt]{article}
+\usepackage{mathptmx}
+\usepackage{setspace}\onehalfspacing
+\usepackage{etoolbox}\AtBeginEnvironment{table}{\singlespacing}\AtBeginEnvironment{figure}{\singlespacing}
+\usepackage[T1]{fontenc}\usepackage{listings}
+\usepackage{enumitem}\setlist{itemsep=1pt,topsep=2pt,parsep=0pt}
+\lstset{basicstyle=\ttfamily\scriptsize,breaklines=true,columns=fullflexible,frame=single,showstringspaces=false}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx,booktabs,multirow}
+\usepackage[authoryear,round]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{caption}
+\captionsetup{font={small,singlespacing},labelfont=bf}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{remark}\newtheorem{remark}{Remark}
+\setlength{\parskip}{3pt}\setlength{\emergencystretch}{2em}
+\renewcommand{\topfraction}{0.9}\renewcommand{\textfraction}{0.08}\renewcommand{\floatpagefraction}{0.75}
+\newcommand{\indep}{\perp\!\!\!\perp}
+
+\title{Sibling Peptides as Shadow Variables:\\
+Nonparametric Missing-Not-at-Random Inference for Label-Free Proteomics,\\
+with a GPU-Accelerated EM Validated on a 15-Site Spike-In Benchmark}
+\author{Selorm Buaka\\[2pt]
+\small Applied Statistics and Research Methods, University of Northern Colorado\\
+\small ORCID 0009-0005-3991-4859}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In label-free mass-spectrometry proteomics, a peptide that is not detected is usually a peptide whose abundance was low, so the missing values are missing not at random (MNAR). Standard practice ignores them or fills them with low values, and both bias fold-change estimates. We use the other peptides of the same protein, measured in the same run, as a \emph{shadow variable}: they carry information about the missing peptide's abundance but, by assumption, do not affect whether that peptide is detected once its own abundance is fixed. On discretised grids we show that the arm-specific distributions are identified when a probability matrix built from the observed data has full column rank, and we compute the nonparametric maximum-likelihood estimator (NPMLE) by EM with a monotone (isotonic) detection curve, optionally one curve per run. In simulation the estimator was unbiased when its assumption held (bias $+0.007$ log$_2$ units against $-0.084$ for complete-case analysis and $+0.226$ for minimum-value imputation), and per-sample detection curves removed most of the bias from a sample-level loading violation as the number of features grew. On a 15-site plasma spike-in benchmark with known fold changes, the shadow-variable EM had a mean absolute error of 0.132 for the spiked species, against 0.248 for MinProb, 0.406 for QRILC, 0.623 for complete-case analysis and 0.676 for minimum-value imputation, and it had the smallest error in 70 of 90 site-by-dilution-by-species cells. Its bootstrap intervals were too narrow, as were every method's; intervals that add between-site variance estimated from the other sites covered the truth in 91\% of cells. A JAX implementation reproduced the CPU estimates to $5\times10^{-13}$ and ran the bootstrap 99 to 180 times faster than one CPU core. In a randomized mouse longevity study the method gave estimates between complete-case and minimum-value imputation with complete-case precision; few pathway effects were distinguishable from zero.
+\end{abstract}
+
+\section{Introduction}
+Bottom-up proteomics measures peptides, not proteins. In a label-free experiment each peptide (or precursor ion) is quantified run by run, and a large share of the peptide-by-run matrix is empty. Much of the emptiness is driven by abundance: low-intensity precursors fall below the detection limit or are not selected for identification, so the probability of a value being missing depends on the value itself. In Rubin's terms the data are missing not at random \citep{rubin1976,littlerubin2019}. Complete-case analysis then averages only the detected, higher values and shrinks fold changes toward the arm in which a protein is more abundant; filling missing values with a low constant or a draw from a left tail (minimum-value, MinProb, QRILC) assumes a detection limit and a distribution that the data cannot confirm \citep{lazar2016,wei2018}. \citet{obrien2018} documented the resulting bias and proposed a Bayesian selection model with a parametric detection curve. Parametric selection models are identified by their functional form, and a wrong form gives a wrong answer with no warning.
+
+The \emph{shadow-variable} approach gives identification without a parametric missingness model. A shadow variable is fully observed, associated with the outcome, and independent of the missingness indicator given the outcome \citep{dhaultfoeuille2010,wang2014,miao2016,miao2024}. Under a completeness (rank) condition, the full-data distribution is then nonparametrically identified. Proteomics supplies a natural candidate: the other precursors of the same protein, measured in the same run. They rise and fall with the protein's abundance, so they predict the missing precursor's intensity, and it is plausible that, once a precursor's own intensity is fixed, its detection does not further depend on how intense its siblings are.
+
+This paper turns that observation into an estimator and tests it where the truth is known. Its contributions are: (i) a discrete identification result and an EM algorithm for the NPMLE with a monotone detection curve, with a per-run extension for run-level loading effects; (ii) a sensitivity analysis for the main threat, detection that differs by arm; (iii) a validation on a public multi-site spike-in benchmark against four standard approaches, including interval coverage; (iv) a GPU implementation for the bootstrap; and (v) an application to a randomized intervention study. It asks five research questions:
+\begin{enumerate}
+\item[RQ1.] Under what condition are arm-level mean abundances identified with a sibling-peptide shadow variable, and how is the NPMLE computed?
+\item[RQ2.] How biased is the estimator when the shadow assumption holds and when it is violated, compared with complete-case and minimum-value imputation?
+\item[RQ3.] On real data with known fold changes, how accurate are the estimator and its intervals compared with complete-case, minimum-value, MinProb and QRILC?
+\item[RQ4.] How much faster is a batched GPU bootstrap, and does it reproduce the CPU estimates?
+\item[RQ5.] What does the method change in a randomized proteomics study?
+\end{enumerate}
+
+\section{Methodology}
+\subsection{Setting and shadow assumption}
+Consider one protein group population (for example, all yeast precursors) measured in runs belonging to two arms $G\in\{0,1\}$. For precursor $i$ in run $h$, let $Y$ be its true log$_2$ intensity, $R=1$ if it was detected (and $Y$ observed), and $Z$ the mean log$_2$ intensity of the \emph{other} detected precursors of the same protein in the same run. When no other precursor of the protein is detected, $Z$ takes a separate level ``none''. The target is the arm difference in mean log$_2$ intensity, $\theta=E(Y\mid G=1)-E(Y\mid G=0)$, which for a spike-in species is the log$_2$ fold change. The shadow assumption is
+\begin{equation}\label{eq:shadow}
+R \indep (Z, G) \mid Y,
+\end{equation}
+that is, detection depends on a precursor's own intensity and not on its siblings or its arm once that intensity is fixed. Nothing is assumed about the shape of $P(R=1\mid Y)$ or about the joint law of $(Y,Z)$ within an arm.
+
+\subsection{Identification on a grid}
+We discretise $Y$ into $K$ equal-width bins spanning the 1st to 99th percentiles of the observed values (values below are pooled into the bottom bin) and $Z$ into $L$ bins (quantiles plus ``none''). Write $\pi_k=P(R=1\mid Y=k)$, $q_g(k,l)=P(Y=k,Z=l\mid G=g)$ and $o_k=(1-\pi_k)/\pi_k$, the nonresponse odds.
+
+\begin{proposition}\label{prop:id}
+Under \eqref{eq:shadow} and $\pi_k>0$ for all $k$, the observed data give $p_g(k,l)=P(Y=k,Z=l,R=1\mid G=g)=\pi_k q_g(k,l)$ and
+\begin{equation}\label{eq:lin}
+P(Z=l,R=0\mid G=g)=\sum_{k=1}^K o_k\,p_g(k,l),\qquad l=1,\dots,L,\; g=0,1 .
+\end{equation}
+The odds $o=(o_1,\dots,o_K)$, and hence $\pi$, $q_0$, $q_1$ and $\theta$, are identified if and only if the $2L\times K$ matrix with rows $\{p_g(\cdot,l)\}_{g,l}$ has rank $K$.
+\end{proposition}
+\begin{proof}
+$P(Z=l,R=0\mid G=g)=\sum_k(1-\pi_k)q_g(k,l)=\sum_k o_k\pi_k q_g(k,l)$, which is \eqref{eq:lin}. Both sides are observable except $o$, so \eqref{eq:lin} is a linear system in $o$ with a unique solution exactly when the coefficient matrix has full column rank. Given $o$, $\pi_k=1/(1+o_k)$, $q_g(k,l)=p_g(k,l)/\pi_k$ and $\theta=\sum_k m_k\{\sum_l q_1(k,l)-\sum_l q_0(k,l)\}$, with $m_k$ the bin midpoints.
+\end{proof}
+The rank condition is the discrete version of the completeness condition of \citet{dhaultfoeuille2010} and \citet{miao2024}: the shadow variable must vary enough with $Y$ to separate every $Y$-bin, which needs $2L\geq K$ and a strong sibling--precursor association. Positivity ($\pi_k>0$) is why the $Y$-grid stops at the observed range: below the lowest detected value nothing is identified, and the bottom bin absorbs that region. We use $K=12$ and $L=16$.
+
+\subsection{NPMLE by EM}
+The observed-data likelihood is $\prod_{g}\prod_{k,l}\{\pi_k q_g(k,l)\}^{D_g(k,l)}\prod_l\{\sum_k(1-\pi_k)q_g(k,l)\}^{M_g(l)}$, where $D_g(k,l)$ counts detected precursor-runs and $M_g(l)$ counts undetected ones by shadow bin. Treating the missing $Y$-bins as latent data \citep{dempster1977} gives the EM iteration
+\begin{align*}
+\text{E-step: }& W_g(k,l)=M_g(l)\,\frac{(1-\pi_k)q_g(k,l)}{\sum_{k'}(1-\pi_{k'})q_g(k',l)},\\
+\text{M-step: }& q_g(k,l)=\frac{D_g(k,l)+W_g(k,l)}{N_g},\\
+& \pi=\operatorname{PAVA}\Big(\frac{\sum_{g,l}D_g(k,l)}{\sum_{g,l}\{D_g(k,l)+W_g(k,l)\}}\Big)\ \text{with weights } \textstyle\sum_{g,l}\{D_g(k,l)+W_g(k,l)\}.
+\end{align*}
+The $q$-step is the exact multinomial maximiser. For $\pi$ we impose that detection is nondecreasing in intensity, a shape constraint that keeps the estimator nonparametric \citep{robertson1988}; the pool-adjacent-violators algorithm (PAVA) gives the exact constrained binomial maximiser. Without it, the unrestricted $\pi$ is weakly identified on a fine grid and EM drifts to boundary solutions. Iteration stops when the relative change in log-likelihood falls below $10^{-9}$. The estimator is the NPMLE of the discretised model in the sense of \citet{kiefer1956}.
+
+\paragraph{Per-run detection curves.} Detection also depends on how much material was loaded and how the instrument behaved in a run. If such effects differ between arms, \eqref{eq:shadow} fails. We weaken it to $R\indep(Z,G)\mid(Y,H)$ with $H$ the run, and fit one monotone curve $\pi_h$ per run. Each run contributes thousands of precursors, so the run-level curves are estimable. We call this SHADOW\_RUN.
+
+\subsection{Sensitivity analysis for arm-differential detection}
+The assumption that matters most is that detection does not depend on arm given intensity. We fix a sensitivity parameter $\delta$ and replace \eqref{eq:shadow} by
+\[
+\operatorname{logit}P(R=1\mid Y=y,G=1)=\operatorname{logit}P(R=1\mid Y=y,G=0)+\delta ,
+\]
+refit the NPMLE (same EM with the arm-1 curve tied to the arm-0 curve by the offset) and report $\hat\theta(\delta)$ with bootstrap intervals over a grid of $\delta$. $\delta=0$ is the primary analysis; the smallest $|\delta|$ at which the interval includes zero is the tipping point.
+
+\subsection{Inference}
+Uncertainty comes from runs and from proteins. We use a two-level bootstrap \citep{efron1993}: resample runs within each arm, then resample protein groups (keeping each protein's precursors together), and refit. Bootstrap intervals in a single laboratory reflect only within-laboratory variation. Because the benchmark has 15 sites, we also report a \emph{site-calibrated} interval for site $j$: $\hat\theta_j\pm1.96\{\widehat{\mathrm{se}}_j^2+\hat\tau^2_{-j}\}^{1/2}$, where $\hat\tau^2_{-j}=\max\{0,\widehat{\mathrm{var}}(\hat\theta_k)-\overline{\widehat{\mathrm{se}}_k^2}\}$ is computed from the \emph{other} sites $k\neq j$ only. The truth never enters.
+
+\subsection{Comparators}
+Complete case (CC) takes the arm difference of detected values. Minimum-value imputation (MIN) fills every missing value with the smallest observed value. MinProb draws each missing value from $N(q_{0.01,h},\,s)$, with $q_{0.01,h}$ the run's 1\% quantile and $s$ the median per-precursor standard deviation. QRILC fits a normal distribution to each run's observed values as the upper part of a left-censored normal (quantile regression on normal scores) and draws from its truncated lower tail \citep{lazar2016,wei2018}. MinProb and QRILC are averaged over five imputations. All methods use the same precursor-run units and the same bootstrap.
+
+\subsection{GPU implementation}
+The bootstrap dominates computing. Because a protein's precursors and a run's cells move together under the two-level resampling, each replicate's count tensors $(D_g,M_g)$ are exact weighted sums of per-(run, protein) count tensors. We therefore precompute these tensors once and run all replicates' EMs as one batched computation in JAX \citep{bradbury2018}, in float64, on one slice of an NVIDIA A100. Grids are fixed at the original sample's grids, a small difference from the CPU pipeline, which re-derives them per replicate.
+
+\section{Simulation Study}\label{sec:sim}
+\textbf{Aims.} RQ2: bias of the shadow-variable EM against CC and MIN when the assumption holds and when it fails, and the effect of per-sample curves \citep[ADEMP;][]{morris2019}.
+\textbf{Data-generating mechanisms.} One feature population in two randomized arms (6,000 observations per arm, true effect 0.4 log$_2$ units on $Y$); the shadow $Z$ is $Y$ plus noise. Scenario A: detection depends on $Y$ only. Scenario B: a sample-level loading factor shifts both $Z$ and detection, equally in both arms. Scenario C: as B but the loading differs by arm (imbalance 0.4), the arm-differential violation. A second design mimics a real experiment, with 12 samples per arm, $P$ features per sample ($P=500$, 2000, 6000) and effect 0.3, the shadow equal to $Y$ plus a sample loading plus noise, and an observed technical quality-control measure per sample. \textbf{Estimand.} $\theta$ on the binned scale. \textbf{Methods.} CC, MIN, SHADOW, and (second design) SHADOW with one curve per sample. Grids used $K=16$ and $L=22$. \textbf{Performance.} Bias with Monte Carlo standard error (MCSE) and root mean squared error over 200 replicates (first design) and 100 replicates (second), seed 100. The $\delta$ analysis (effect 0.1) was run on one data set from A and from C, with 95\% bootstrap intervals.
+
+\textbf{Results.} When the assumption held, SHADOW was unbiased (bias $+0.007$, MCSE 0.001, RMSE 0.011), while CC was biased toward zero ($-0.084$) and MIN away from it ($+0.226$) (Figure~\ref{fig:sim}a). A loading effect balanced across arms (B) left SHADOW unbiased ($+0.007$): it shifts both arms and cancels in the contrast. An unbalanced loading (C) biased every method: SHADOW by $+0.108$, CC by $-0.191$ and MIN by $+0.484$. In the samples-by-features design, scenario C biased SHADOW by $+0.127$, $+0.125$ and $+0.118$ at $P=500$, 2000 and 6000, while one detection curve per sample cut the bias to $+0.046$, $+0.026$ and $+0.011$ (Figure~\ref{fig:sim}b): the per-sample curves become more precise as features accumulate, so the loading bias falls with dimension. The $\delta$ analysis (Figure~\ref{fig:sim}c) moved the estimate in the expected direction. In scenario A the interval at $\delta=0$ (0.078 to 0.140) covered the truth (0.104). In scenario C the $\delta=0$ estimate (0.219) was far above the truth (0.067); larger $\delta$ pulled it down to 0.104 at $\delta=1.5$, but no interval in $[-1,2]$ covered the truth and none reached zero. The sensitivity analysis shows the direction and size of the problem but does not by itself recover a strongly arm-differential mechanism.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth]{figures/fig1_simulation.pdf}
+\caption{Simulation. (a) Bias of the arm difference by scenario (error bars $\pm1.96$ MCSE). (b) Bias in the arm-unbalanced loading scenario as the number of features per sample grows, with one detection curve overall or one per sample. (c) Estimate and 95\% bootstrap interval across the sensitivity parameter $\delta$; dotted lines mark the true effect.}\label{fig:sim}
+\end{figure}
+
+\section{Validation on the PYE Spike-In Benchmark}
+\subsection{Data}
+\citet{distler2025} prepared a human plasma digest with low-level spike-ins of yeast and \emph{E.~coli} digests (PYE), in two mixtures A and B whose spike-in amounts differ by known ratios: yeast $2{:}6$ (log$_2$ fold change $-1.585$), \emph{E.~coli} $8{:}4$ ($+1$), human $1{:}1$ (0). The mixtures were diluted (PYE1, PYE3, PYE9, increasingly dilute spike-ins) and measured by data-independent acquisition at several laboratories on several instrument set-ups, and processed with DIA-NN \citep{demichev2020}. We used the public DIA-NN reports (ProteomeXchange PXD056598, jPOST JPST003358) for every site and set-up with usable reports: 15 site-setups from 8 laboratories, 6 to 12 runs each (3 to 6 per mixture). Precursors with $Q\le0.01$ were kept, intensities were log$_2$ \texttt{Precursor.Normalised}, and each run was assigned to a mixture from its name, checked against the yeast and \emph{E.~coli} intensity ratio. Each site, dilution and species is one estimation cell: 135 cells, 90 for the spiked species. Cells had a median of 6,089 precursors (range 361 to 32,257). Missingness followed abundance: the median share of undetected precursor-runs was 35\% for yeast in mixture A (where yeast is scarce), 17\% for \emph{E.~coli} in mixture B, and 6 to 7\% for human precursors.
+
+\subsection{Accuracy}
+Figure~\ref{fig:pye} shows every cell's error. Complete case was biased toward zero for both spiked species (mean bias $-0.389$ for \emph{E.~coli}, $+0.856$ for yeast) because the arm with fewer detections keeps only its higher values. Minimum-value imputation overshot in the opposite direction ($+0.535$, $-0.815$). MinProb and QRILC reduced the error but kept the same sign as MIN ($+0.211$ and $+0.296$ for \emph{E.~coli}; $-0.222$ and $-0.487$ for yeast). The shadow-variable EM was nearly unbiased ($+0.064$ and $+0.028$; per-run version $+0.067$ and $+0.023$). Over the 90 spiked cells, the mean absolute error was 0.132 for SHADOW, 0.140 for SHADOW\_RUN, 0.248 for MinProb, 0.406 for QRILC, 0.623 for CC and 0.676 for MIN. SHADOW had the smallest error in 49 cells and SHADOW\_RUN in 21, against 11 for QRILC, 7 for MinProb, 2 for MIN and none for CC. For human precursors, whose true fold change is zero and whose missingness is low and balanced, all six methods were close (mean absolute error 0.047 to 0.058), as they should be.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth]{figures/fig2_pye_errors.pdf}
+\caption{PYE benchmark: estimate minus known log$_2$ fold change for each site and dilution (points), by method and species. Boxes show quartiles.}\label{fig:pye}
+\end{figure}
+
+\subsection{Interval coverage}
+Within-site bootstrap intervals were too narrow for every method (Figure~\ref{fig:cov}a). For the spiked species they covered the truth in 22\% of cells for SHADOW and 38\% for SHADOW\_RUN, against 0 to 11\% for the comparators; even for human precursors, coverage was only 56 to 69\%. The bootstrap captures run and protein sampling, not differences between laboratories, instruments and processing that shift a whole site's estimate. Adding between-site variance estimated from the other sites raised coverage to 91\% (SHADOW) and 92\% (SHADOW\_RUN), with median widths of 0.58 and 0.65 log$_2$ units. The same calibration gave MinProb and QRILC 83\% and 79\% coverage but with wider intervals (0.79 and 1.13), and could not rescue CC (3\%) or MIN (29\%), whose bias exceeds any plausible between-site spread (Figure~\ref{fig:cov}b).
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.9\textwidth]{figures/fig3_pye_coverage.pdf}
+\caption{PYE benchmark, spiked species. (a) Share of cells whose 95\% interval covers the known fold change: within-site bootstrap (light) and site-calibrated (dark); dashed line at 0.95. (b) Median width of the site-calibrated interval.}\label{fig:cov}
+\end{figure}
+
+\subsection{Computation}
+Table~\ref{tab:gpu} and Figure~\ref{fig:gpu} compare the NumPy EM on one CPU core with the batched JAX EM on one A100 slice for six cells. The GPU reproduced the CPU estimates to $7\times10^{-15}$ on the original data and to $4.8\times10^{-13}$ on bootstrap replicates. In steady state, the GPU was 99 to 180 times faster than one core at $B=1000$ replicates and 2.8 to 4.2 times faster than a 64-core CPU node running replicates in parallel. A 5000-replicate bootstrap took 3 to 13 seconds on the GPU against 5 to 35 minutes on one core. The first GPU call includes compilation (up to six minutes for a new tensor shape), so the GPU pays off for large bootstraps, repeated $\delta$ grids and many sites, not single fits.
+
+\begin{table}[htbp]\centering\small
+\caption{CPU (NumPy, one core) versus GPU (JAX, A100 slice) at $B=1000$ bootstrap replicates.}\label{tab:gpu}
+\begin{tabular}{llrrrrr}\toprule
+Cell & Species & Precursors & CPU (s) & GPU (s) & vs 1 core & vs 64 cores\\\midrule
+D\_Vanq\_ex PYE1 & \emph{E.~coli} & 6000 & 373.0 & 2.11 & 177 & 3.9\\
+D\_Vanq\_ex PYE1 & yeast & 6000 & 422.3 & 2.35 & 180 & 4.2\\
+H\_ulti\_ex PYE3 & \emph{E.~coli} & 6000 & 268.2 & 1.72 & 156 & 3.8\\
+H\_ulti\_ex PYE3 & yeast & 6000 & 384.4 & 2.74 & 141 & 3.3\\
+L\_ulti\_ex PYE9 & \emph{E.~coli} & 826 & 63.2 & 0.53 & 120 & 3.4\\
+L\_ulti\_ex PYE9 & yeast & 415 & 76.4 & 0.77 & 99 & 2.8\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.9\textwidth]{figures/fig4_gpu.pdf}
+\caption{GPU bootstrap. (a) Speed-up over one CPU core by number of bootstrap replicates. (b) Wall time on one CPU core (dashed) and on the GPU (solid).}\label{fig:gpu}
+\end{figure}
+
+\section{Application: Longevity Interventions in Mice}
+\citet{burns2024} measured liver, kidney and gastrocnemius proteomes of genetically heterogeneous UM-HET3 mice randomized to rapamycin, acarbose, canagliflozin, 17$\alpha$-estradiol, caloric restriction or control, by dia-PASEF (ProteomeXchange PXD040497). We analysed liver (122,438 peptides, 5,686 proteins, 291 mice; 66.7\% of peptide-by-mouse cells missing) and kidney (134,627 peptides, 6,348 proteins, 290 mice; 65.3\% missing). Each mouse was normalised by the median of the peptides seen in every mouse of that tissue (5,246 in liver, 4,729 in kidney); these have no missing values, so normalisation cannot import MNAR bias. The estimand is the treatment effect on a protein set's mean log$_2$ abundance, for eight Gene Ontology sets (from 26 to 327 proteins) and all proteins, giving 90 comparisons of 26 or 27 treated mice against 52 controls. Within a set, the shadow variable for a peptide is the mean of the protein's other detected peptides in that mouse. Intervals come from 500 bootstrap replicates (mice within arm, then proteins).
+
+The shadow-variable estimates lay between CC and MIN in 90\% of comparisons and tracked MIN closely in direction (correlation 0.95) while their intervals were as narrow as CC's (median width 0.224 against 0.209 for CC and 0.451 for MIN; Figure~\ref{fig:app}). In liver, 17$\alpha$-estradiol raised the cytosolic ribosome set by 0.139 log$_2$ units (95\% CI 0.029 to 0.232) and translation by 0.111 (0.023 to 0.176) by the shadow-variable estimate, where CC showed small negative changes ($-0.046$, $-0.026$) and MIN larger positive ones ($+0.289$, $+0.231$) with intervals twice as wide. Caloric restriction raised liver oxidative phosphorylation by 0.227 (0.110 to 0.339), against 0.075 ($-0.041$ to 0.180) for CC. Overall, 6.7\% of the 90 shadow-variable intervals excluded zero (CC 1.1\%, MIN 7.8\%), close to the 5\% expected by chance without multiplicity correction, so these are hypotheses, not findings. Per-mouse detection curves (SHADOW\_RUN) were unstable at this size: their intervals were the widest (median 0.634) and none excluded zero.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth]{figures/fig5_application.pdf}
+\caption{Mouse longevity application. (a) Liver, 17$\alpha$-estradiol versus control: effect on each set's mean log$_2$ abundance with 95\% bootstrap intervals, four methods. (b) Width of the 95\% interval across all 90 tissue-by-intervention-by-set comparisons.}\label{fig:app}
+\end{figure}
+
+\section{Conclusion and Limitations}
+Sibling peptides make missing-not-at-random proteomics data tractable without a parametric detection model. Under one interpretable assumption, that a precursor's detection depends on its own intensity and not on its siblings or its arm, the arm distributions are identified when a rank condition holds, and the NPMLE is a short EM with an isotonic step. On a benchmark where the truth is known, the method removed most of the bias that complete-case analysis and low-value imputation build into fold changes, and it did better than MinProb and QRILC in most site-by-dilution cells. The bias is the important part: the standard methods were wrong in a consistent direction, toward zero (complete case) or past the truth (low-value imputation), so more replicates would not have fixed them.
+
+\textbf{Limitations.} First, the shadow assumption can fail. Run-level loading that differs by arm violated it in simulation; per-run detection curves repaired most of this when features were numerous, but not with about 80 mice and modest protein sets. The $\delta$ sensitivity analysis shows the direction of the problem but did not recover the truth in the strongly violated scenario. Second, the shadow variable is built from \emph{detected} siblings, so it is itself affected by detection; when no sibling is detected it carries no information. Third, identification needs positivity: below the lowest detected intensity nothing is identified, and the bottom bin absorbs that region, so estimates for proteins detected only near the limit rely on the grid. Fourth, within-site bootstrap intervals undercovered for every method. Calibrated coverage needs multi-site data or an external estimate of between-site variance, which a single laboratory does not have. Fifth, the benchmark uses DIA-NN output and spike-in species; other software, acquisition modes and biological designs may behave differently. Sixth, in the application few effects were distinguishable from zero and no multiplicity correction was applied, so it shows what the method changes rather than new biology. Seventh, the GPU gain depends on reusing a compiled computation; single fits are faster on a CPU.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{0pt}\singlespacing
+\bibitem[Bradbury et~al.(2018)]{bradbury2018} Bradbury, J., Frostig, R., Hawkins, P., Johnson, M. J., Leary, C., Maclaurin, D., Necula, G., Paszke, A., VanderPlas, J., Wanderman-Milne, S., and Zhang, Q. (2018). JAX: composable transformations of Python+NumPy programs. Software, \url{https://github.com/jax-ml/jax}.
+\bibitem[Burns et~al.(2024)]{burns2024} Burns, A. R., Wiedrick, J., Feryn, A., Maes, M., Midha, M. K., Baxter, D. H., Morrone, S. R., Prokop, T. J., Kusebauch, U., Deutsch, E. W., Moritz, R. L., Rappaport, N., Watanabe, K., Hoopmann, M. R., Miller, R. A., Lapidus, J. A., and Orwoll, E. S. (2024). Proteomic changes induced by longevity-promoting interventions in mice. \emph{GeroScience}, 46(2), 1543--1560.
+\bibitem[Dempster et~al.(1977)]{dempster1977} Dempster, A. P., Laird, N. M., and Rubin, D. B. (1977). Maximum likelihood from incomplete data via the EM algorithm. \emph{Journal of the Royal Statistical Society, Series B}, 39(1), 1--38.
+\bibitem[Demichev et~al.(2020)]{demichev2020} Demichev, V., Messner, C. B., Vernardis, S. I., Lilley, K. S., and Ralser, M. (2020). DIA-NN: neural networks and interference correction enable deep proteome coverage in high throughput. \emph{Nature Methods}, 17(1), 41--44.
+\bibitem[D'Haultf{\oe}uille(2010)]{dhaultfoeuille2010} D'Haultf{\oe}uille, X. (2010). A new instrumental method for dealing with endogenous selection. \emph{Journal of Econometrics}, 154(1), 1--15.
+\bibitem[Distler et~al.(2025)]{distler2025} Distler, U., Yoo, H. B., Kardell, O., Hein, D., Sielaff, M., Scherer, M., et al. (2025). Multicenter evaluation of label-free quantification in human plasma on a high dynamic range benchmark set. \emph{Nature Communications}, 16, 8774.
+\bibitem[Efron and Tibshirani(1993)]{efron1993} Efron, B., and Tibshirani, R. J. (1993). \emph{An Introduction to the Bootstrap}. Chapman \& Hall.
+\bibitem[Kiefer and Wolfowitz(1956)]{kiefer1956} Kiefer, J., and Wolfowitz, J. (1956). Consistency of the maximum likelihood estimator in the presence of infinitely many incidental parameters. \emph{Annals of Mathematical Statistics}, 27(4), 887--906.
+\bibitem[Lazar et~al.(2016)]{lazar2016} Lazar, C., Gatto, L., Ferro, M., Bruley, C., and Burger, T. (2016). Accounting for the multiple natures of missing values in label-free quantitative proteomics data sets to compare imputation strategies. \emph{Journal of Proteome Research}, 15(4), 1116--1125.
+\bibitem[Little and Rubin(2019)]{littlerubin2019} Little, R. J. A., and Rubin, D. B. (2019). \emph{Statistical Analysis with Missing Data} (3rd ed.). Wiley.
+\bibitem[Miao and Tchetgen Tchetgen(2016)]{miao2016} Miao, W., and Tchetgen Tchetgen, E. J. (2016). On varieties of doubly robust estimators under missingness not at random with a shadow variable. \emph{Biometrika}, 103(2), 475--482.
+\bibitem[Miao et~al.(2024)]{miao2024} Miao, W., Liu, L., Li, Y., Tchetgen Tchetgen, E. J., and Geng, Z. (2024). Identification and semiparametric efficiency theory of nonignorable missing data with a shadow variable. \emph{ACM/IMS Journal of Data Science}, 1(2), 1--23.
+\bibitem[Morris et~al.(2019)]{morris2019} Morris, T. P., White, I. R., and Crowther, M. J. (2019). Using simulation studies to evaluate statistical methods. \emph{Statistics in Medicine}, 38(11), 2074--2102.
+\bibitem[O'Brien et~al.(2018)]{obrien2018} O'Brien, J. J., Gunawardena, H. P., Paulo, J. A., Chen, X., Ibrahim, J. G., Gygi, S. P., and Qaqish, B. F. (2018). The effects of nonignorable missing data on label-free mass spectrometry proteomics experiments. \emph{Annals of Applied Statistics}, 12(4), 2075--2095.
+\bibitem[Robertson et~al.(1988)]{robertson1988} Robertson, T., Wright, F. T., and Dykstra, R. L. (1988). \emph{Order Restricted Statistical Inference}. Wiley.
+\bibitem[Rubin(1976)]{rubin1976} Rubin, D. B. (1976). Inference and missing data. \emph{Biometrika}, 63(3), 581--592.
+\bibitem[Wang et~al.(2014)]{wang2014} Wang, S., Shao, J., and Kim, J. K. (2014). An instrumental variable approach for identification and estimation with nonignorable nonresponse. \emph{Statistica Sinica}, 24(3), 1097--1116.
+\bibitem[Wei et~al.(2018)]{wei2018} Wei, R., Wang, J., Su, M., Jia, E., Chen, S., Chen, T., and Ni, Y. (2018). Missing value imputation approach for mass spectrometry-based metabolomics data. \emph{Scientific Reports}, 8, 663.
+\end{thebibliography}
+
+\clearpage
+\section*{Appendix A: Data and code availability}
+\addcontentsline{toc}{section}{Appendix A: Data and code availability}
+All data are public: the PYE benchmark DIA-NN reports (PXD056598 / jPOST JPST003358) and the mouse longevity peptide data (PXD040497). Code, result tables and the figure script are at \url{https://github.com/SelormB/shadow-omics-mnar}. All computation ran on CU Boulder Alpine (RMACC): CPU nodes for the pipeline and an A100 slice for the GPU benchmark. Seeds were fixed at 100. Every number in the text is recomputed from the saved result tables by \texttt{py/21\_figures.py}, which also draws the figures.
+
+\section*{Appendix B: Core code (shadow-variable EM)}
+\addcontentsline{toc}{section}{Appendix B: Core code}
+\lstinputlisting[language=Python,linerange={101-161}]{code/01_toy_npmle_em.py}
+
+\end{document}
